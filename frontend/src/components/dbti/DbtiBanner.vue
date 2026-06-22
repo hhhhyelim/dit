@@ -12,19 +12,35 @@
       />
     </div>
 
-    <RouterLink 
-      :to="{ name: 'dbti-exam' }" 
+    <!-- 🎯 RouterLink 대신 일반 버튼으로 변경하고 클릭 이벤트를 바인딩합니다 -->
+    <button 
       class="btn btn-indigo rounded-pill px-5 py-2 fw-bold fs-5 shadow-sm mt-3"
+      @click="startTest"
     >
       테스트 시작하기
-    </RouterLink>
+    </button>
   </div>
 </template>
 
 <script setup>
-import { RouterLink } from 'vue-router'
-// 🎯 지정해주신 경로의 이미지 자산을 안전하게 임포트합니다.
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 import dbtiCharacterImg from '@/assets/images/dbti/DbtiCharacter.png'
+
+const router = useRouter()
+const authStore = useAuthStore()
+
+// 🎯 테스트 시작하기 버튼 클릭 시 로그인 검증 분기
+const startTest = () => {
+  if (authStore.isLogin) {
+    // 1. 로그인 상태라면 진짜 테스트 주소인 dbti-exam 으로 진입!
+    router.push({ name: 'dbti-exam' })
+  } else {
+    // 2. 비로그인 상태라면 시안과 일치하게 얼럿을 띄우고 로그인으로 튕겨내기
+    alert('로그인이 필요합니다.')
+    router.push({ name: 'login' })
+  }
+}
 </script>
 
 <style scoped>

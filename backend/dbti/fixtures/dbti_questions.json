@@ -1,0 +1,74 @@
+[
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 1,
+    "fields": {
+      "question_order": 1,
+      "question_text": "프로젝트 아이디어가 떠올랐다! 나는?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 2,
+    "fields": {
+      "question_order": 2,
+      "question_text": "개발하다 막혔을 때 나는?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 3,
+    "fields": {
+      "question_order": 3,
+      "question_text": "나의 이상적인 개발 환경은?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 4,
+    "fields": {
+      "question_order": 4,
+      "question_text": "코드가 일단 돌아간다. 나는?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 5,
+    "fields": {
+      "question_order": 5,
+      "question_text": "PR 날리기 전 내 코드를 보면?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 6,
+    "fields": {
+      "question_order": 6,
+      "question_text": "프로젝트 마감이 일주일 남았다. 나는?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 7,
+    "fields": {
+      "question_order": 7,
+      "question_text": "개발할 때 두근거리는 순간은?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 8,
+    "fields": {
+      "question_order": 8,
+      "question_text": "친구한테 자랑하고 싶은 건?"
+    }
+  },
+  {
+    "model": "dbti.dbtiquestion",
+    "pk": 9,
+    "fields": {
+      "question_order": 9,
+      "question_text": "더 질리지 않고 할 수 있는 건?"
+    }
+  }
+]

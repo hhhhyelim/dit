@@ -13,7 +13,6 @@
         <h2 class="text-center fw-black text-dark mb-5">검사 결과</h2>
         
         <DbtiReportCard :resultData="currentType" @save="handleSaveResult" />
-        <hr class="my-5 opacity-25" />
         
         <DbtiChemistry :matchData="compatibilitiesData" />
         <DbtiRecommendLink />
@@ -50,7 +49,8 @@ onMounted(async () => {
       name: response.data.name,
       description: response.data.description,
       strengths: response.data.strengths,
-      projects: response.data.recommended_keywords // API 규격의 recommended_keywords 매핑
+      projects: response.data.recommended_keywords, // API 규격의 recommended_keywords 매핑
+      character_image: response.data.character_image
     }
     
     // 명세서 규격 키 바인딩 저장

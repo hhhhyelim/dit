@@ -5,20 +5,23 @@ from django.shortcuts import get_object_or_404
 from .models import DbtiQuestion, DbtiOption, DbtiType, DbtiCompatibility, DbtiTestResult
 
 # 5-1. DBTI 유형 목록 조회
+# 📄 backend/dbti/views.py 수정
 class DbtiTypeListView(APIView):
     def get(self, request):
         types = DbtiType.objects.all()
         data = []
         for t in types:
             data.append({
-                "id": t.pk,  # Primary Key 대용 문자열 매핑 구조 유지
+                "id": t.pk,
                 "code": t.type_code,
                 "name": t.type_name,
                 "short_description": t.short_description,
+                "description": t.description,                         
+                "strengths": t.strengths,                             
+                "recommended_keywords": t.recommended_keywords,       
                 "character_image": t.character_image
             })
         return Response(data, status=status.HTTP_200_OK)
-
 
 # 5-2. DBTI 유형 상세 조회
 class DbtiTypeDetailView(APIView):

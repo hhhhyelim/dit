@@ -163,3 +163,11 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',
     ],
 }
+
+import os
+
+# 웹 브라우저에서 접근할 주소 규칙 (예: http://localhost:8000/media/...)
+MEDIA_URL = '/media/'
+
+# 실제 컴퓨터 상에서 미디어 파일이 저장되는 물리적 절대 경로
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

@@ -1,6 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 from django.shortcuts import get_object_or_404
 from .models import DbtiQuestion, DbtiOption, DbtiType, DbtiCompatibility, DbtiTestResult
 
@@ -154,4 +155,40 @@ class DbtiLatestResultView(APIView):
             "code": latest_result.dbti_type.type_code,
             "name": latest_result.dbti_type.type_name,
             "created_at": latest_result.created_at.strftime("%Y-%m-%dT%H:%M:%S")
+        }, status=status.HTTP_200_OK)
+
+
+# 5-7. 마이페이지 - 내 DBTI 검사 기록 전체 조회
+class DbtiUserResultsListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        results = DbtiTestResult.objects.filter(user=request.user).select_related('dbti_type').order_by('-created_at')
+
+        latest_result = results.first()
+        latest_type = None
+        latest_test_date = None
+        if latest_result:
+            latest_type = {
+                "code": latest_result.dbti_type.type_code,
+                "name": latest_result.dbti_type.type_name,
+            }
+            latest_test_date = latest_result.created_at.strftime("%Y-%m-%d")
+
+        results_data = [
+            {
+                "id": r.id,
+                "code": r.dbti_type.type_code,
+                "name": r.dbti_type.type_name,
+                "short_description": r.dbti_type.short_description,
+                "created_at": r.created_at.strftime("%Y-%m-%dT%H:%M:%S"),
+            }
+            for r in results
+        ]
+
+        return Response({
+            "total_count": results.count(),
+            "latest_type": latest_type,
+            "latest_test_date": latest_test_date,
+            "results": results_data,
         }, status=status.HTTP_200_OK)

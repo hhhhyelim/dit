@@ -69,8 +69,7 @@
   text-decoration: none;
 }
 
-.sidebar-menu a.active,
-.sidebar-menu a.router-link-active {
+.sidebar-menu a.active {
   background: #f0eaff;
   color: #222222;
 }
@@ -158,16 +157,35 @@
   word-break: keep-all;
 }
 
+.dbti-type-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dbti-type-label {
+  color: #444444;
+  font-size: 13px;
+  font-weight: 900;
+}
+
 .dbti-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 72px;
   height: 28px;
-  padding: 0 12px;
+  padding: 0 22px;
   border-radius: 999px;
   background: #f0eaff;
   color: #6b55d8;
   font-size: 12px;
   font-weight: 800;
+}
+
+.dbti-badge-active {
+  background: #6b55d8;
+  color: #ffffff;
 }
 
 .profile-stat {
@@ -177,6 +195,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.profile-user + .profile-stat {
+  border-left: none;
 }
 
 .profile-stat span {
@@ -246,6 +268,11 @@
   font-size: 12px;
   font-weight: 900;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
 }
 
 .primary-btn {
@@ -774,6 +801,147 @@
   line-height: 1.5;
 }
 
+/* 검사 기록 */
+
+.test-history-card {
+  padding: 28px 34px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 14px 26px rgba(34, 38, 75, 0.08);
+}
+
+.test-history-title h3 {
+  margin: 0 0 6px;
+  color: #222222;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.test-history-title p {
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+}
+
+.history-stat-grid {
+  margin-top: 22px;
+  padding: 22px 0;
+  border-radius: 18px;
+  background: #f8f7fc;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.history-stat {
+  padding: 0 24px;
+  border-right: 1px solid #e8e8ef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.history-stat:last-child {
+  border-right: none;
+}
+
+.history-stat span {
+  margin-bottom: 8px;
+  color: #888888;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.history-stat strong {
+  color: #222222;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.history-stat-code {
+  color: #6b55d8 !important;
+}
+
+.history-stat p {
+  margin: 8px 0 0;
+  color: #999999;
+  font-size: 11px;
+}
+
+.history-list {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-item {
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1px solid #eeeef5;
+  display: grid;
+  grid-template-columns: 110px 90px 1fr 110px;
+  align-items: center;
+  gap: 16px;
+}
+
+.history-date {
+  color: #222222;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.history-badge {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #4a3f8a;
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-desc {
+  color: #888888;
+  font-size: 12px;
+}
+
+.history-action-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-action-btn.primary {
+  background: #6b55d8;
+  color: #ffffff;
+}
+
+.history-action-btn.secondary {
+  background: #f1efff;
+  color: #6b55d8;
+}
+
+.history-empty {
+  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: #888888;
+  font-size: 13px;
+}
+
 /* 반응형 */
 
 @media (max-width: 900px) {
@@ -794,6 +962,10 @@
     border-top: 1px solid #e8e8ef;
   }
 
+  .profile-user + .profile-stat {
+    border-top: none;
+  }
+
   .dbti-banner {
     flex-direction: column;
     align-items: flex-start;
@@ -806,6 +978,28 @@
   .info-item {
     border-right: none;
     border-bottom: 1px solid #eeeef5;
+  }
+
+  .history-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .history-stat {
+    border-right: none;
+    border-bottom: 1px solid #e8e8ef;
+    padding: 0 0 16px;
+  }
+
+  .history-stat:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .history-item {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 8px;
   }
 }
 

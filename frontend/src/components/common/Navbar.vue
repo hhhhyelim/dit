@@ -136,7 +136,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import logoImg from '@/assets/images/common/Logo.png'
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
@@ -152,10 +152,24 @@ const profileImages = {
 }
 
 const selectedProfileImage = computed(() => {
-  const imageKey = authStore.mypage?.profile?.profile_image
+  const imageKey =
+    authStore.mypage?.profile?.profile_image ||
+    authStore.mypage?.profile_image ||
+    authStore.mypage?.user?.profile?.profile_image ||
+    authStore.mypage?.user?.profile_image
 
   return profileImages[imageKey] || ''
 })
+
+watch(
+  () => authStore.isLogin,
+  (isLogin) => {
+    if (isLogin) {
+      authStore.getMyPage()
+    }
+  },
+  { immediate: true }
+)
 
 const isDropdownOpen = ref(false)
 const isMobileMenuOpen = ref(false)

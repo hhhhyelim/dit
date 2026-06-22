@@ -1,6 +1,14 @@
 <template>
   <main class="community-page">
     <section class="community-container">
+      <button
+        type="button"
+        class="community-home-btn"
+        @click="goList"
+      >
+        ← 커뮤니티 홈으로
+      </button>
+
       <CommunityHero
         title="게시글 수정"
         description="작성한 내용을 다시 다듬어보세요."
@@ -75,5 +83,9 @@ const goDetail = function () {
       postId,
     },
   })
+}
+
+const goList = function () {
+  router.push({ name: 'community' })
 }
 </script>

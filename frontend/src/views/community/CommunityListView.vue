@@ -14,7 +14,10 @@
 
       <section class="community-board">
         <div class="board-header">
-          <h2>최신글</h2>
+          <div>
+            <h2>최신글</h2>
+            <p class="board-count">전체 {{ communityStore.postCount }}개</p>
+          </div>
 
           <button
             type="button"
@@ -30,11 +33,20 @@
         />
 
         <button
+          v-if="communityStore.hasNext"
           type="button"
           class="more-post-btn"
+          @click="loadMorePosts"
         >
           더보기
         </button>
+
+        <p
+          v-else-if="communityStore.posts.length > 0"
+          class="post-end-message"
+        >
+          모든 게시글을 불러왔어요.
+        </p>
       </section>
     </section>
   </main>
@@ -58,12 +70,16 @@ const selectedCategory = ref('all')
 
 onMounted(() => {
   communityStore.getCategories()
-  communityStore.getPosts()
+  communityStore.getPosts(selectedCategory.value, 1, false)
 })
 
 const changeCategory = function (categorySlug) {
   selectedCategory.value = categorySlug
-  communityStore.getPosts(categorySlug)
+  communityStore.getPosts(categorySlug, 1, false)
+}
+
+const loadMorePosts = function () {
+  communityStore.getMorePosts(selectedCategory.value)
 }
 
 const goCreate = function () {

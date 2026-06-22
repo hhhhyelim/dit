@@ -1,6 +1,14 @@
 <template>
   <main class="community-detail-page">
     <section class="community-detail-container">
+      <button
+        type="button"
+        class="community-home-btn"
+        @click="goList"
+      >
+        ← 커뮤니티 홈으로
+      </button>
+
       <section
         v-if="communityStore.postDetail"
         class="detail-section"
@@ -49,6 +57,10 @@ onMounted(() => {
 onBeforeUnmount(() => {
   communityStore.resetPostDetail()
 })
+
+const goList = function () {
+  router.push({ name: 'community' })
+}
 
 const editPost = function () {
   router.push({

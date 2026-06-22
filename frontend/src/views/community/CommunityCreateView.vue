@@ -1,6 +1,14 @@
 <template>
   <main class="community-page">
     <section class="community-container">
+      <button
+        type="button"
+        class="community-home-btn"
+        @click="goList"
+      >
+        ← 커뮤니티 홈으로
+      </button>
+
       <CommunityHero
         title="글쓰기"
         description="자유롭게 질문하고, 경험을 나누며 함께 성장해요."

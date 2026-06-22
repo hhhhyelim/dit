@@ -16,6 +16,7 @@ class CommunityCategorySerializer(serializers.ModelSerializer):
 class CommentSerializer(serializers.ModelSerializer):
     user_id = serializers.IntegerField(source='user.id', read_only=True)
     user_nickname = serializers.CharField(source='user.nickname', read_only=True)
+    user_profile_image = serializers.CharField(source='user.profile.profile_image', read_only=True)
 
     class Meta:
         model = Comment
@@ -24,6 +25,7 @@ class CommentSerializer(serializers.ModelSerializer):
             'content',
             'user_id',
             'user_nickname',
+            'user_profile_image',
             'created_at',
             'updated_at',
         )
@@ -31,6 +33,7 @@ class CommentSerializer(serializers.ModelSerializer):
             'id',
             'user_id',
             'user_nickname',
+            'user_profile_image',
             'created_at',
             'updated_at',
         )
@@ -39,6 +42,7 @@ class CommentSerializer(serializers.ModelSerializer):
 class PostListSerializer(serializers.ModelSerializer):
     user_id = serializers.IntegerField(source='user.id', read_only=True)
     user_nickname = serializers.CharField(source='user.nickname', read_only=True)
+    user_profile_image = serializers.CharField(source='user.profile.profile_image', read_only=True)
 
     category_id = serializers.IntegerField(source='category.id', read_only=True)
     category_name = serializers.CharField(source='category.name', read_only=True)
@@ -54,6 +58,7 @@ class PostListSerializer(serializers.ModelSerializer):
             'content',
             'user_id',
             'user_nickname',
+            'user_profile_image',
             'category_id',
             'category_name',
             'category_slug',
@@ -66,6 +71,7 @@ class PostListSerializer(serializers.ModelSerializer):
 class PostDetailSerializer(serializers.ModelSerializer):
     user_id = serializers.IntegerField(source='user.id', read_only=True)
     user_nickname = serializers.CharField(source='user.nickname', read_only=True)
+    user_profile_image = serializers.CharField(source='user.profile.profile_image', read_only=True)
 
     category_id = serializers.IntegerField(source='category.id', read_only=True)
     category_name = serializers.CharField(source='category.name', read_only=True)
@@ -82,6 +88,7 @@ class PostDetailSerializer(serializers.ModelSerializer):
             'content',
             'user_id',
             'user_nickname',
+            'user_profile_image',
             'category_id',
             'category_name',
             'category_slug',
@@ -94,6 +101,7 @@ class PostDetailSerializer(serializers.ModelSerializer):
             'id',
             'user_id',
             'user_nickname',
+            'user_profile_image',
             'category_id',
             'category_name',
             'category_slug',

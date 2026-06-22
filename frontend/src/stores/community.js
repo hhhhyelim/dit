@@ -154,24 +154,24 @@ export const useCommunityStore = defineStore('community', () => {
       })
   }
 
-  const deleteComment = function (postId, commentId) {
-    const authStore = useAuthStore()
+  const deleteComment = function (commentId) {
+  const authStore = useAuthStore()
 
-    return axios({
-      method: 'delete',
-      url: `${API_URL}/posts/${postId}/comments/${commentId}/`,
-      headers: {
-        Authorization: `Token ${authStore.token}`,
-      },
+  return axios({
+    method: 'delete',
+    url: `${API_URL}/comments/${commentId}/`,
+    headers: {
+      Authorization: `Token ${authStore.token}`,
+    },
+  })
+    .then(() => {
+      return true
     })
-      .then(() => {
-        return true
-      })
-      .catch((err) => {
-        console.log(err)
-        return false
-      })
-  }
+    .catch((err) => {
+      console.log(err)
+      return false
+    })
+}
 
   const resetPostDetail = function () {
     postDetail.value = null

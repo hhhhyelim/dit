@@ -133,9 +133,9 @@ def comment_create(request, post_pk):
 
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
-def comment_delete(request, post_pk, comment_pk):
+def comment_delete(request, comment_pk):
     try:
-        comment = Comment.objects.get(pk=comment_pk, post_id=post_pk)
+        comment = Comment.objects.get(pk=comment_pk)
     except Comment.DoesNotExist:
         return Response(
             {'message': '댓글을 찾을 수 없습니다.'},

@@ -7,8 +7,8 @@
 
     <nav class="sidebar-menu">
       <RouterLink
-        to="/mypage"
-        :class="{ active: route.path === '/mypage' }"
+        :to="{ name: 'mypage' }"
+        :class="{ active: route.name === 'mypage' }"
       >
         프로필
       </RouterLink>
@@ -19,17 +19,17 @@
         저장한 프로젝트
       </RouterLink>
       <RouterLink
-        to="/mypage/tests"
-        :class="{ active: route.path === '/mypage/tests' }"
+        :to="{ name: 'mypage-tests' }"
+        :class="{ active: route.name === 'mypage-tests' }"
       >
         검사 기록
       </RouterLink>
-      <RouterLink
-        to="/mypage/settings"
-        :class="{ active: route.path === '/mypage/settings' }"
+      <a
+        href="#"
+        @click.prevent="onClickSettings"
       >
         계정 설정
-      </RouterLink>
+      </a>
     </nav>
   </aside>
 </template>
@@ -38,4 +38,8 @@
 import { RouterLink, useRoute } from 'vue-router'
 
 const route = useRoute()
+
+const onClickSettings = function () {
+  alert('계정 설정 기능은 개발 중입니다. 곧 만나요!')
+}
 </script>

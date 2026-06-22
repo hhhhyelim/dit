@@ -101,7 +101,7 @@ const deleteComment = function (commentId) {
 
   if (!isConfirmed) return
 
-  communityStore.deleteComment(postId, commentId).then((isSuccess) => {
+  communityStore.deleteComment(commentId).then((isSuccess) => {
     if (isSuccess) {
       communityStore.getPostDetail(postId)
     } else {

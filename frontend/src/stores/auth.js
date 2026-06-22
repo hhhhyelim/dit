@@ -4,7 +4,8 @@ import axios from 'axios'
 import { useRouter } from 'vue-router'
 
 export const useAuthStore = defineStore('auth', () => {
-  const API_URL = 'http://127.0.0.1:8000/api/v1/accounts'
+  const ACCOUNT_API_URL = 'http://127.0.0.1:8000/api/v1/accounts'
+  const MYPAGE_API_URL = 'http://127.0.0.1:8000/api/v1/mypage'
 
   const router = useRouter()
 
@@ -26,7 +27,7 @@ export const useAuthStore = defineStore('auth', () => {
   const signup = function (signupData) {
     axios({
       method: 'post',
-      url: `${API_URL}/signup/`,
+      url: `${ACCOUNT_API_URL}/signup/`,
       data: signupData,
     })
       .then((res) => {
@@ -45,7 +46,7 @@ export const useAuthStore = defineStore('auth', () => {
   const login = function (loginData) {
     axios({
       method: 'post',
-      url: `${API_URL}/login/`,
+      url: `${ACCOUNT_API_URL}/login/`,
       data: loginData,
     })
       .then((res) => {
@@ -64,7 +65,7 @@ export const useAuthStore = defineStore('auth', () => {
   const logout = function () {
     axios({
       method: 'post',
-      url: `${API_URL}/logout/`,
+      url: `${ACCOUNT_API_URL}/logout/`,
       headers: {
         Authorization: `Token ${token.value}`,
       },
@@ -86,7 +87,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     axios({
       method: 'get',
-      url: `${API_URL}/me/`,
+      url: `${ACCOUNT_API_URL}/me/`,
       headers: {
         Authorization: `Token ${token.value}`,
       },
@@ -107,7 +108,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     axios({
       method: 'get',
-      url: `${API_URL}/mypage/`,
+      url: `${MYPAGE_API_URL}/profile/`,
       headers: {
         Authorization: `Token ${token.value}`,
       },
@@ -123,33 +124,33 @@ export const useAuthStore = defineStore('auth', () => {
 
   const updateMyPage = function (updateData) {
     if (!token.value) {
-        router.push('/login')
-        return Promise.resolve(false)
+      router.push('/login')
+      return Promise.resolve(false)
     }
 
     return axios({
-        method: 'patch',
-        url: `${API_URL}/mypage/`,
-        data: updateData,
-        headers: {
+      method: 'patch',
+      url: `${MYPAGE_API_URL}/profile/`,
+      data: updateData,
+      headers: {
         Authorization: `Token ${token.value}`,
-        },
+      },
     })
-        .then((res) => {
+      .then((res) => {
         mypage.value = res.data.user
 
         user.value = {
-            id: res.data.user.id,
-            email: res.data.user.email,
-            nickname: res.data.user.nickname,
+          id: res.data.user.id,
+          email: res.data.user.email,
+          nickname: res.data.user.nickname,
         }
 
         return true
-        })
-        .catch(() => {
+      })
+      .catch(() => {
         return false
-        })
-    }
+      })
+  }
 
   return {
     token,

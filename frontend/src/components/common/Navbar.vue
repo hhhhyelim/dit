@@ -27,7 +27,7 @@
             <router-link :to="{ name: 'home' }" class="nav-link text-secondary fw-medium" active-class="active text-indigo fw-bold" exact>DBTI</router-link>
           </li>
           <li class="nav-item">
-            <router-link :to="{ name: 'home' }" class="nav-link text-secondary fw-medium" active-class="active text-indigo fw-bold">프로젝트추천</router-link>
+            <router-link :to="{ name: 'projects' }" class="nav-link text-secondary fw-medium" active-class="active text-indigo fw-bold">프로젝트추천</router-link>
           </li>
           <li class="nav-item">
             <router-link :to="{ name: 'home' }" class="nav-link text-secondary fw-medium" active-class="active text-indigo fw-bold">커뮤니티</router-link>

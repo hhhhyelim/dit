@@ -1,6 +1,6 @@
 <template>
   <div class="font-inter">
-    <!-- 🎯 [체크 포인트] 대제목은 상단 박스들처럼 카드 밖으로 꺼내서 시원하게 배치합니다 -->
+    <!-- 대제목 영역 -->
     <h2 class="fw-black text-dark mb-5 text-center" style="font-size: 2.25rem;">
       요즘 기술 트렌드
     </h2>
@@ -11,11 +11,7 @@
       <p class="mb-0">트렌드 데이터를 불러오는 중입니다...</p>
     </div>
 
-    <!-- 
-      🎯 [핵심 변경 포인트] 
-      글자를 제외한 실제 차트 콘텐츠 레이아웃(row) 부분만 
-      상단 카드와 가로폭 및 패딩(p-4 p-md-5)이 똑같은 화이트 카드 박스로 감싸줍니다!
-    -->
+    <!-- 실제 차트 레이아웃 박스 -->
     <div 
       v-else 
       class="bg-white rounded-5 shadow-sm p-4 p-md-5 border border-light row g-5 align-items-start m-0"
@@ -62,10 +58,11 @@
             
             <div class="col-7 col-md-9">
               <div class="progress rounded-pill bg-light-purple" style="height: 14px;">
+                <!-- 🎯 핵심 변경 포인트: :style 부분에 item.currentWidth 변수 바인딩 적용 -->
                 <div 
                   class="progress-bar rounded-pill transition-width" 
                   role="progressbar" 
-                  :style="{ width: item.usage_rate + '%', backgroundColor: getColorByRank(item.rank) }"
+                  :style="{ width: (item.currentWidth || 0) + '%', backgroundColor: getColorByRank(item.rank) }"
                   :aria-valuenow="item.usage_rate" 
                   aria-valuemin="0" 
                   aria-valuemax="100"
@@ -74,6 +71,7 @@
             </div>
             
             <div class="col-2 col-md-1 text-start ps-2">
+              <!-- 🎯 타이포 숫자도 가변값에 연동되게 하거나 최종 퍼센트로 유지 가능 (여기선 최종 수치 고정) -->
               <span class="text-muted fw-semibold" style="font-size: 0.8rem;">
                 {{ item.usage_rate }}%
               </span>
@@ -119,10 +117,26 @@ onMounted(async () => {
         limit: 10
       }
     })
-    trendData.value = response.data
+    
+    // 🎯 1. 먼저 가져온 트렌드 데이터 리스트들의 초기 상태 폭(currentWidth)을 모두 0으로 심어줍니다.
+    trendData.value = response.data.map(item => ({
+      ...item,
+      currentWidth: 0
+    }))
+    
+    // 🎯 2. 로딩 창을 걷어내고 돔(DOM) 구조가 완전히 생성된 순간 브라우저가 렌더링하도록 대기합니다.
+    loading.value = false
+    
+    // 🎯 3. 아주 찰나의 순간(50ms) 뒤에 원래 나와야 하는 수치(usage_rate)로 덮어씌워 0 -> 최종값 애니메이션을 발동시킵니다.
+    setTimeout(() => {
+      trendData.value = trendData.value.map(item => ({
+        ...item,
+        currentWidth: item.usage_rate
+      }))
+    }, 50)
+
   } catch (error) {
     console.error('트렌드 데이터를 받아오는 데 실패했습니다:', error)
-  } finally {
     loading.value = false
   }
 })
@@ -134,5 +148,9 @@ onMounted(async () => {
 .bg-indigo { background-color: #5c4eff !important; }
 .bg-light-purple { background-color: #f3f0ff !important; }
 .border-light-purple { border-color: #f1eeff !important; }
-.transition-width { transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* 🎯 애니메이션 지속 속도 조율 (1.2초 동안 가속/감속 효과가 세련되게 먹히도록 cubic-bezier 조정) */
+.transition-width { 
+  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important; 
+}
 </style>

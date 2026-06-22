@@ -1,7 +1,15 @@
 <template>
   <article class="comment-item">
     <div class="comment-avatar">
-      {{ commentInitial }}
+      <img
+        v-if="commentProfileImage"
+        :src="commentProfileImage"
+        alt="댓글 작성자 프로필 이미지"
+      >
+
+      <span v-else>
+        {{ commentInitial }}
+      </span>
     </div>
 
     <div class="comment-body">
@@ -29,6 +37,9 @@
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 
+import profile1Img from '@/assets/images/profile/profile1.png'
+import profile2Img from '@/assets/images/profile/profile2.png'
+
 const props = defineProps({
   comment: {
     type: Object,
@@ -40,8 +51,17 @@ defineEmits(['delete-comment'])
 
 const authStore = useAuthStore()
 
+const profileImages = {
+  profile1: profile1Img,
+  profile2: profile2Img,
+}
+
 const isAuthor = computed(() => {
   return authStore.user?.id === props.comment.user_id
+})
+
+const commentProfileImage = computed(() => {
+  return profileImages[props.comment.user_profile_image] || ''
 })
 
 const commentInitial = computed(() => {

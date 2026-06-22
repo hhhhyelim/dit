@@ -10,6 +10,11 @@ export const useCommunityStore = defineStore('community', () => {
   const posts = ref([])
   const postDetail = ref(null)
 
+  const currentPage = ref(1)
+  const totalPages = ref(1)
+  const hasNext = ref(false)
+  const postCount = ref(0)
+
   const getCategories = function () {
     return axios({
       method: 'get',
@@ -23,20 +28,37 @@ export const useCommunityStore = defineStore('community', () => {
       })
   }
 
-  const getPosts = function (category = 'all') {
+  const getPosts = function (category = 'all', page = 1, isMore = false) {
     return axios({
       method: 'get',
       url: `${API_URL}/posts/`,
       params: {
         category,
+        page,
+        page_size: 5,
       },
     })
       .then((res) => {
-        posts.value = res.data
+        if (isMore) {
+          posts.value = [...posts.value, ...res.data.results]
+        } else {
+          posts.value = res.data.results
+        }
+
+        currentPage.value = res.data.current_page
+        totalPages.value = res.data.total_pages
+        hasNext.value = res.data.has_next
+        postCount.value = res.data.count
       })
       .catch((err) => {
         console.log(err)
       })
+  }
+
+  const getMorePosts = function (category = 'all') {
+    if (!hasNext.value) return
+
+    return getPosts(category, currentPage.value + 1, true)
   }
 
   const getPostDetail = function (postId) {
@@ -159,8 +181,13 @@ export const useCommunityStore = defineStore('community', () => {
     categories,
     posts,
     postDetail,
+    currentPage,
+    totalPages,
+    hasNext,
+    postCount,
     getCategories,
     getPosts,
+    getMorePosts,
     getPostDetail,
     createPost,
     updatePost,

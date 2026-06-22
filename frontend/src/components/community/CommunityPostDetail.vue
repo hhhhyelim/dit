@@ -29,7 +29,15 @@
 
     <div class="detail-author">
       <div class="detail-avatar">
-        {{ authorInitial }}
+        <img
+          v-if="authorProfileImage"
+          :src="authorProfileImage"
+          alt="작성자 프로필 이미지"
+        >
+
+        <span v-else>
+          {{ authorInitial }}
+        </span>
       </div>
 
       <div>
@@ -48,6 +56,9 @@
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 
+import profile1Img from '@/assets/images/profile/profile1.png'
+import profile2Img from '@/assets/images/profile/profile2.png'
+
 const props = defineProps({
   post: {
     type: Object,
@@ -59,8 +70,17 @@ defineEmits(['edit-post', 'delete-post'])
 
 const authStore = useAuthStore()
 
+const profileImages = {
+  profile1: profile1Img,
+  profile2: profile2Img,
+}
+
 const isAuthor = computed(() => {
   return authStore.user?.id === props.post.user_id
+})
+
+const authorProfileImage = computed(() => {
+  return profileImages[props.post.user_profile_image] || ''
 })
 
 const authorInitial = computed(() => {

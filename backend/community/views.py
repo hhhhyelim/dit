@@ -1,3 +1,4 @@
+from django.core.paginator import Paginator
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
@@ -27,14 +28,27 @@ def category_list(request):
 def post_list_create(request):
     if request.method == 'GET':
         category_slug = request.GET.get('category')
+        page = int(request.GET.get('page', 1))
+        page_size = int(request.GET.get('page_size', 5))
 
         posts = Post.objects.select_related('user', 'category').prefetch_related('comments')
 
         if category_slug and category_slug != 'all':
             posts = posts.filter(category__slug=category_slug)
 
-        serializer = PostListSerializer(posts, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        paginator = Paginator(posts, page_size)
+        current_page = paginator.get_page(page)
+
+        serializer = PostListSerializer(current_page.object_list, many=True)
+
+        return Response({
+            'count': paginator.count,
+            'total_pages': paginator.num_pages,
+            'current_page': current_page.number,
+            'has_next': current_page.has_next(),
+            'has_previous': current_page.has_previous(),
+            'results': serializer.data,
+        }, status=status.HTTP_200_OK)
 
     serializer = PostCreateSerializer(data=request.data)
 

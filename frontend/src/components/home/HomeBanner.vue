@@ -15,7 +15,11 @@
             DBTI로 개발 성향을 분석하고,<br />
             디티가 어울리는 프로젝트를 추천해드려요.
           </p>
-          <button class="btn btn-indigo rounded-3 px-4 py-2-5 shadow-sm border-0 text-white fw-medium font-inter fs-7 transform-hover">
+          
+          <button 
+            class="btn btn-indigo rounded-3 px-4 py-2-5 shadow-sm border-0 text-white fw-medium font-inter fs-7 transform-hover"
+            @click="goToDbti"
+          >
             DBTI 검사 시작하기 &nbsp;&rarr;
           </button>
         </div>
@@ -35,7 +39,16 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
 import characterOnlyImg from '@/assets/images/home/HomeCharacter.png'
+
+// 🎯 라우터 인스턴스 생성
+const router = useRouter()
+
+// 🎯 버튼 클릭 시 DBTI 메인 페이지로 이동하는 함수
+const goToDbti = () => {
+  router.push({ name: 'dbti-main' })
+}
 </script>
 
 <style scoped>

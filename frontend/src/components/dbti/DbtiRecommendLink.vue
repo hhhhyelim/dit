@@ -14,7 +14,7 @@
 
         <div class="col-12 col-md-4 text-center">
           <RouterLink 
-            :to="{ name: 'home' }" 
+            :to="{ name: 'projects' }" 
             class="d-block text-decoration-none p-4 rounded-4 text-center shadow-sm action-box text-white"
           >
             <div class="fs-2 mb-2">🃏</div>

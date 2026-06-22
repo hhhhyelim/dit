@@ -19,7 +19,10 @@
             class="edit-icon-btn"
             @click="$emit('open-edit')"
           >
-            ✎
+            <img
+              :src="editIconImg"
+              alt="프로필 수정"
+            >
           </button>
         </div>
 
@@ -65,6 +68,7 @@ import { computed } from 'vue'
 
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
+import editIconImg from '@/assets/images/profile/MyProfileEdit.png'
 
 defineEmits(['open-edit'])
 

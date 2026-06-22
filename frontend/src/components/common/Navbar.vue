@@ -34,21 +34,11 @@
             </RouterLink>
           </li>
           <li class="nav-item">
-<<<<<<< Updated upstream
             <router-link :to="{ name: 'projects' }" class="nav-link text-secondary fw-medium" active-class="active text-indigo fw-bold">프로젝트추천</router-link>
-=======
-            <RouterLink 
-              :to="{ name: 'home' }" 
-              class="nav-link text-secondary fw-medium" 
-              active-class="active text-indigo fw-bold"
-            >
-              프로젝트추천
-            </RouterLink>
->>>>>>> Stashed changes
           </li>
           <li class="nav-item">
             <RouterLink 
-              :to="{ name: 'home' }" 
+              :to="{ name: 'community' }" 
               class="nav-link text-secondary fw-medium" 
               active-class="active text-indigo fw-bold"
             >
@@ -105,7 +95,6 @@
                 style="border-radius: 1rem; margin-top: 0.5rem;"
               >
                 <li>
-<<<<<<< Updated upstream
                   <router-link
                     :to="{ name: 'mypage' }"
                     class="dropdown-item rounded-3 py-2 text-secondary"
@@ -113,15 +102,6 @@
                   >
                     마이페이지
                   </router-link>
-=======
-                  <RouterLink 
-                    :to="{ name: 'home' }" 
-                    class="dropdown-item rounded-3 py-2 text-secondary" 
-                    @click="isDropdownOpen = false"
-                  >
-                    마이페이지
-                  </RouterLink>
->>>>>>> Stashed changes
                 </li>
                 <li>
                   <hr class="dropdown-divider">

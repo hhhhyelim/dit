@@ -8,4 +8,5 @@ urlpatterns = [
     path('api/v1/accounts/', include('accounts.urls')),
     path('api/v1/trends/tech-stacks/', tech_stack_trend_list, name='tech-stack-trends'),
     path('api/v1/dbti/', include('dbti.urls')),
+    path('api/v1/community/', include('community.urls')),
 ]

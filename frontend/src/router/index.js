@@ -4,6 +4,10 @@ import LoginView from '../views/LoginView.vue'
 import SignupView from '../views/SignupView.vue'
 import MyPageView from '@/views/MyPageView.vue'
 import ProjectRecommendView from '@/views/ProjectRecommendView.vue'
+import CommunityListView from '@/views/community/CommunityListView.vue'
+import CommunityDetailView from '@/views/community/CommunityDetailView.vue'
+import CommunityCreateView from '@/views/community/CommunityCreateView.vue'
+import CommunityEditView from '@/views/community/CommunityEditView.vue'
 
 // DBTI 관련 View 컴포넌트 임포트
 import DbtiMainView from '../views/DbtiMainView.vue'
@@ -24,6 +28,26 @@ const routes = [
   { path: '/dbti', name: 'dbti-main', component: DbtiMainView }, // DBTI 홈 화면
   { path: '/dbti/exam', name: 'dbti-exam', component: DbtiExamView }, // 질문지 진행 화면
   { path: '/dbti/result/:id', name: 'dbti-result', component: DbtiResultView }, // 결과 디테일 화면
+    {
+    path: '/community',
+    name: 'community',
+    component: CommunityListView,
+  },
+  {
+    path: '/community/:postId',
+    name: 'community-detail',
+    component: CommunityDetailView,
+  },
+  {
+    path: '/community/create',
+    name: 'community-create',
+    component: CommunityCreateView,
+  },
+  {
+  path: '/community/:postId/edit',
+  name: 'community-edit',
+  component: CommunityEditView,
+},
 ]
 
 const router = createRouter({

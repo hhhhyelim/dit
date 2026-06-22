@@ -24,8 +24,12 @@
         <RouterLink to="/dbti/exam" class="primary-btn">
           {{ latestDbti ? '다시 검사하기' : 'DBTI 검사 시작하기' }}
         </RouterLink>
-        <RouterLink to="/dbti" class="secondary-btn">
-          유형 둘러보기
+        <RouterLink
+          v-if="latestDbti"
+          to="/projects"
+          class="secondary-btn"
+        >
+          프로젝트 추천받기
         </RouterLink>
       </div>
     </div>

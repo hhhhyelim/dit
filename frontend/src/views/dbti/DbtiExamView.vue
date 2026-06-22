@@ -30,8 +30,10 @@ import axios from 'axios'
 
 import DbtiProgressBar from '@/components/dbti/DbtiProgressBar.vue'
 import DbtiExamCard from '@/components/dbti/DbtiExamCard.vue'
+import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const authStore = useAuthStore()
 const questions = ref([])
 const currentIndex = ref(0)
 const answers = ref([]) 
@@ -65,9 +67,13 @@ const handleSelectAnswer = async (optionId) => {
     isLoading.value = true
     try {
       // 🎯 백엔드가 요구하는 오피셜 JSON 규격(question_id, option_id)과 100% 동기화 전송
-      const response = await axios.post('http://localhost:8000/api/v1/dbti/results/', {
-        answers: answers.value
-      })
+      const response = await axios.post(
+        'http://localhost:8000/api/v1/dbti/results/',
+        { answers: answers.value },
+        authStore.token
+          ? { headers: { Authorization: `Token ${authStore.token}` } }
+          : {}
+      )
       
       // 정상적으로 201 응답이 오면 반환된 result_id를 물고 결과 화면으로 대시!
       router.push({ name: 'dbti-result', params: { id: response.data.result_id } })

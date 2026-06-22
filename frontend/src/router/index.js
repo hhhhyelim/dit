@@ -2,7 +2,10 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import LoginView from '../views/LoginView.vue'
 import SignupView from '../views/SignupView.vue'
+
 import MyPageView from '@/views/MyPageView.vue'
+import MyPageTestsView from '@/views/MyPageTestsView.vue'
+
 import ProjectRecommendView from '@/views/ProjectRecommendView.vue'
 import CommunityListView from '@/views/community/CommunityListView.vue'
 import CommunityDetailView from '@/views/community/CommunityDetailView.vue'
@@ -10,25 +13,33 @@ import CommunityCreateView from '@/views/community/CommunityCreateView.vue'
 import CommunityEditView from '@/views/community/CommunityEditView.vue'
 
 // DBTI 관련 View 컴포넌트 임포트
-import DbtiMainView from '../views/DbtiMainView.vue'
-import DbtiExamView from '../views/DbtiExamView.vue'
-import DbtiResultView from '../views/DbtiResultView.vue'
+import DbtiMainView from '@/views/dbti/DbtiMainView.vue'
+import DbtiExamView from '@/views/dbti/DbtiExamView.vue'
+import DbtiResultView from '@/views/dbti/DbtiResultView.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/login', name: 'login', component: LoginView },
   { path: '/signup', name: 'signup', component: SignupView },
+  
+  // mypage
   { path: '/mypage', name: 'mypage', component: MyPageView },
+  { path: '/mypage/tests', name: 'mypage-tests', component: MyPageTestsView },
+
+  
   {
     path: '/projects',
     name: 'projects',
     component: ProjectRecommendView,
   },
 
+  // dbti
   { path: '/dbti', name: 'dbti-main', component: DbtiMainView }, // DBTI 홈 화면
   { path: '/dbti/exam', name: 'dbti-exam', component: DbtiExamView }, // 질문지 진행 화면
   { path: '/dbti/result/:id', name: 'dbti-result', component: DbtiResultView }, // 결과 디테일 화면
-    {
+  
+  // 커뮤니티
+  {
     path: '/community',
     name: 'community',
     component: CommunityListView,
@@ -47,7 +58,7 @@ const routes = [
   path: '/community/:postId/edit',
   name: 'community-edit',
   component: CommunityEditView,
-},
+  },
 ]
 
 const router = createRouter({

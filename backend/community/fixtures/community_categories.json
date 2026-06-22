@@ -1,0 +1,38 @@
+[
+  {
+    "model": "community.communitycategory",
+    "pk": 1,
+    "fields": {
+      "name": "자유게시판",
+      "slug": "free",
+      "order": 1
+    }
+  },
+  {
+    "model": "community.communitycategory",
+    "pk": 2,
+    "fields": {
+      "name": "질문답변",
+      "slug": "question",
+      "order": 2
+    }
+  },
+  {
+    "model": "community.communitycategory",
+    "pk": 3,
+    "fields": {
+      "name": "프로젝트 홍보",
+      "slug": "project",
+      "order": 3
+    }
+  },
+  {
+    "model": "community.communitycategory",
+    "pk": 4,
+    "fields": {
+      "name": "정보 공유",
+      "slug": "info",
+      "order": 4
+    }
+  }
+]

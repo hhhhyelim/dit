@@ -34,7 +34,15 @@
             </RouterLink>
           </li>
           <li class="nav-item">
-            <router-link :to="{ name: 'projects' }" class="nav-link text-secondary fw-medium" active-class="active text-indigo fw-bold">프로젝트추천</router-link>
+
+            <RouterLink 
+              :to="{ name: 'projects' }" 
+              class="nav-link text-secondary fw-medium" 
+              active-class="active text-indigo fw-bold"
+            >
+              프로젝트추천
+            </RouterLink>
+
           </li>
           <li class="nav-item">
             <RouterLink 
@@ -95,13 +103,15 @@
                 style="border-radius: 1rem; margin-top: 0.5rem;"
               >
                 <li>
-                  <router-link
-                    :to="{ name: 'mypage' }"
-                    class="dropdown-item rounded-3 py-2 text-secondary"
+
+                  <RouterLink 
+                    :to="{ name: 'mypage' }" 
+                    class="dropdown-item rounded-3 py-2 text-secondary" 
                     @click="isDropdownOpen = false"
                   >
                     마이페이지
-                  </router-link>
+                  </RouterLink>
+
                 </li>
                 <li>
                   <hr class="dropdown-divider">
@@ -131,6 +141,8 @@ import logoImg from '@/assets/images/common/Logo.png'
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
 import { useAuthStore } from '@/stores/auth'
+import { RouterLink } from 'vue-router'
+
 
 const authStore = useAuthStore()
 

@@ -1,0 +1,20 @@
+[
+  { "model": "dbti.dbtioption", "pk": 1, "fields": { "question": 1, "option_text": "혼자 메모", "description": "일단 혼자 노트에 정리한다.", "score_value": "S" } },
+  { "model": "dbti.dbtioption", "pk": 2, "fields": { "question": 1, "option_text": "즉시 공유", "description": "바로 카톡방에 공유한다.", "score_value": "T" } },
+  { "model": "dbti.dbtioption", "pk": 3, "fields": { "question": 2, "option_text": "독고다이 구글링", "description": "스택오버플로우 3시간 탐색", "score_value": "S" } },
+  { "model": "dbti.dbtioption", "pk": 4, "fields": { "question": 2, "option_text": "SOS 슬랙", "description": "슬랙에 바로 질문 올리기", "score_value": "T" } },
+  { "model": "dbti.dbtioption", "pk": 5, "fields": { "question": 3, "option_text": "노이즈 캔슬링", "description": "혼자 에어팟 끼고 집중모드", "score_value": "S" } },
+  { "model": "dbti.dbtioption", "pk": 6, "fields": { "question": 3, "option_text": "집단 지성 코딩", "description": "팀원이랑 같이 떠들면서 코딩", "score_value": "T" } },
+  { "model": "dbti.dbtioption", "pk": 7, "fields": { "question": 4, "option_text": "쾌속 커밋", "description": "커밋하고 다음 기능 간다.", "score_value": "F" } },
+  { "model": "dbti.dbtioption", "pk": 8, "fields": { "question": 4, "option_text": "완벽 리팩토링", "description": "리팩토링하고 커밋한다.", "score_value": "D" } },
+  { "model": "dbti.dbtioption", "pk": 9, "fields": { "question": 5, "option_text": "무사 통과", "description": "돌아가니까 머지해도 되지 않나?", "score_value": "F" } },
+  { "model": "dbti.dbtioption", "pk": 10, "fields": { "question": 5, "option_text": "현미경 검수", "description": "변수명 하나하나 다시 본다.", "score_value": "D" } },
+  { "model": "dbti.dbtioption", "pk": 11, "fields": { "question": 6, "option_text": "일정 준수", "description": "빠르게 완성하고 배포한다.", "score_value": "F" } },
+  { "model": "dbti.dbtioption", "pk": 12, "fields": { "question": 6, "option_text": "밤샘 장인", "description": "완성도 높이느라 밤샌다.", "score_value": "D" } },
+  { "model": "dbti.dbtioption", "pk": 13, "fields": { "question": 7, "option_text": "마법 같은 화면 구현", "description": "디자인 시안이 코드로 살아날 때", "score_value": "V" } },
+  { "model": "dbti.dbtioption", "pk": 14, "fields": { "question": 7, "option_text": "완벽한 데이터 규격", "description": "API가 딱 맞게 떨어질 때", "score_value": "L" } },
+  { "model": "dbti.dbtioption", "pk": 15, "fields": { "question": 8, "option_text": "눈에 보이는 결과물", "description": "완성된 UI 스크린샷", "score_value": "V" } },
+  { "model": "dbti.dbtioption", "pk": 16, "fields": { "question": 8, "option_text": "예술적인 아키텍처", "description": "깔끔하게 짠 코드 구조", "score_value": "L" } },
+  { "model": "dbti.dbtioption", "pk": 17, "fields": { "question": 9, "option_text": "픽셀 깎는 장인", "description": "CSS 만지작거리기", "score_value": "V" } },
+  { "model": "dbti.dbtioption", "pk": 18, "fields": { "question": 9, "option_text": "데이터 설계 분석", "description": "DB 설계 고민하기", "score_value": "L" } }
+]

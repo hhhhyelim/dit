@@ -13,7 +13,11 @@
 
     <div class="row align-items-center mt-3 mt-md-0">
       <div class="col-12 col-md-4 text-center mb-4 mb-md-0">
-        <div class="result-avatar-box mx-auto shadow-sm">🎨🤖</div>
+        <img
+          :src="resolveImageUrl(resultData.character_image) || defaultCharacterImg"
+          alt="DBTI 유형 캐릭터"
+          class="img-fluid mx-auto result-avatar-img"
+        />
       </div>
       
       <div class="col-12 col-md-8">
@@ -50,6 +54,15 @@
 </template>
 
 <script setup>
+import defaultCharacterImg from '@/assets/images/dbti/DbtiTypeCharacter.png'
+
+const API_BASE_URL = 'http://localhost:8000'
+
+const resolveImageUrl = (path) => {
+  if (!path) return null
+  return path.startsWith('http') ? path : `${API_BASE_URL}${path}`
+}
+
 defineProps({
   resultData: {
     type: Object,
@@ -63,14 +76,9 @@ defineEmits(['save'])
 <style scoped>
 .text-indigo { color: #5c4eff !important; }
 .bg-indigo-light { background-color: #e0e7ff !important; }
-.result-avatar-box {
-  width: 180px;
-  height: 180px;
-  background-color: #f0f3ff;
-  border-radius: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4.5rem;
+.result-avatar-img {
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
 }
 </style>

@@ -1,0 +1,339 @@
+.auth-page {
+  min-height: calc(100vh - 72px);
+  background: #f7f9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 72px;
+  box-sizing: border-box;
+}
+
+.auth-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 430px 430px;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+}
+
+.form-area,
+.intro-area {
+  width: 430px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card,
+.intro-card {
+  width: 430px;
+  height: 580px;
+  border-radius: 28px;
+  box-shadow: 0 12px 28px rgba(34, 38, 75, 0.12);
+  box-sizing: border-box;
+}
+
+.auth-card {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #222222;
+}
+
+.login-card {
+  padding: 58px 46px 46px;
+}
+
+.signup-card {
+  padding: 48px 46px 40px;
+}
+
+/* 제목 영역 */
+.title-area {
+  margin-bottom: 24px;
+}
+
+.login-card .title-area {
+  margin-bottom: 34px;
+}
+
+.auth-card h1 {
+  margin: 0 0 7px;
+  color: #222222;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.login-card h1 {
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.auth-card h1 span {
+  color: #9fc4f9;
+}
+
+.description {
+  margin: 0;
+  color: #222222;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* form */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.login-card .form-group {
+  margin-bottom: 18px;
+}
+
+.auth-card label {
+  display: block;
+  margin-bottom: 6px;
+  color: #222222;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.login-card label {
+  margin-bottom: 7px;
+}
+
+.auth-card input {
+  width: 100%;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: #f8f8fb;
+  box-shadow: inset 0 0 0 1px #eeeef5, 0 3px 8px rgba(0, 0, 0, 0.04);
+  color: #222222;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.login-card input {
+  height: 38px;
+}
+
+.auth-card input::placeholder {
+  color: #b6b6c3;
+}
+
+.auth-card input:focus {
+  box-shadow: inset 0 0 0 1px #CFC3FC, 0 3px 8px rgba(54, 0, 255, 0.08);
+}
+
+/* 로그인 옵션 */
+.login-options {
+  margin: 4px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #222222;
+}
+
+.keep-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #222222;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  cursor: pointer;
+}
+
+.keep-login input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  accent-color: #CFC3FC;
+  flex-shrink: 0;
+}
+
+.keep-login span {
+  line-height: 13px;
+}
+
+.find-password {
+  display: inline-flex;
+  align-items: center;
+  height: 13px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #222222;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 13px;
+  cursor: pointer;
+}
+
+/* 약관 체크 */
+.terms-check {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin: 14px 0 24px;
+  color: #222222;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.terms-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  accent-color: #CFC3FC;
+  flex-shrink: 0;
+}
+
+.terms-check span {
+  display: inline-block;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* 버튼 */
+.submit-btn {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #CFC3FC;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(207, 195, 252, 0.28);
+}
+
+.signup-card .submit-btn {
+  margin-top: 12px;
+}
+
+/* 하단 링크 */
+.link-text {
+  margin-top: 18px;
+  text-align: center;
+  color: #222222;
+  font-size: 12px;
+}
+
+.login-card .link-text {
+  margin-top: 30px;
+}
+
+.link-text a {
+  margin-left: 4px;
+  color: #222222;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+/* 오른쪽 소개 카드 */
+.intro-card {
+  padding: 48px 38px 38px;
+  background: linear-gradient(180deg, #f5f7ff 0%, #eef3ff 100%);
+  color: #222222;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.character-area {
+  height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-circle {
+  width: 165px;
+  height: 165px;
+  border-radius: 52px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #CFC3FC;
+  font-size: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 28px rgba(54, 0, 255, 0.08);
+}
+
+.text-area {
+  margin-top: 4px;
+}
+
+.intro-card h2 {
+  margin: 0 0 9px;
+  color: #222222;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.28;
+  word-break: keep-all;
+  letter-spacing: -0.7px;
+}
+
+.intro-card p {
+  margin: 0;
+  color: #222222;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.dots button {
+  width: 24px;
+  height: 7px;
+  border: none;
+  border-radius: 999px;
+  background: #dedee8;
+  cursor: pointer;
+}
+
+.dots button.active {
+  background: #CFC3FC;
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    padding: 40px 20px;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-area,
+  .intro-area {
+    width: 100%;
+  }
+
+  .intro-area {
+    display: none;
+  }
+}

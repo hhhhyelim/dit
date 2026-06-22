@@ -1,0 +1,18 @@
+:root {
+  --color-primary: #3600ff;
+  --color-primary-light: rgba(54, 0, 255, 0.08);
+
+  --color-bg: #f7f9ff;
+  --color-card: #ffffff;
+  --color-input-bg: #f8f8fb;
+
+  --color-text: #111111;
+  --color-text-sub: #8a8a95;
+  --color-placeholder: #b6b6c3;
+  --color-border: #eeeef5;
+
+  --auth-card-width: 400px;
+  --auth-card-height: 540px;
+  --auth-card-radius: 28px;
+  --auth-card-shadow: 0 12px 28px rgba(34, 38, 75, 0.12);
+}

@@ -1,12 +1,17 @@
-from django.contrib.auth import authenticate
+from django.contrib.auth import authenticate, get_user_model
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.authtoken.models import Token
-from django.contrib.auth import get_user_model
 
-from .serializers import SignupSerializer, UserSerializer
+from .serializers import (
+    SignupSerializer,
+    UserSerializer,
+    MyPageSerializer,
+    MyPageUpdateSerializer,
+)
+
 
 User = get_user_model()
 
@@ -66,7 +71,10 @@ def login(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def logout(request):
-    request.user.auth_token.delete()
+    try:
+        request.user.auth_token.delete()
+    except Token.DoesNotExist:
+        pass
 
     return Response({
         'message': '로그아웃되었습니다.'
@@ -79,3 +87,29 @@ def me(request):
     serializer = UserSerializer(request.user)
 
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['GET', 'PATCH'])
+@permission_classes([IsAuthenticated])
+def mypage(request):
+    if request.method == 'GET':
+        serializer = MyPageSerializer(request.user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    serializer = MyPageUpdateSerializer(
+        request.user,
+        data=request.data,
+        partial=True
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+
+        response_serializer = MyPageSerializer(request.user)
+
+        return Response({
+            'message': '프로필 정보가 수정되었습니다.',
+            'user': response_serializer.data
+        }, status=status.HTTP_200_OK)
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

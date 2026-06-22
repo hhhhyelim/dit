@@ -52,11 +52,24 @@
                 type="button"
                 @click="toggleDropdown"
               >
-                <div 
+                <!-- <div 
                   class="rounded-circle d-flex align-items-center justify-content-center border border-indigo text-indigo fw-bold"
                   style="width: 36px; height: 36px; background-color: #e0e7ff;"
                 >
                   {{ authStore.user?.nickname?.charAt(0) || 'D' }}
+                </div> -->
+                <div 
+                  class="navbar-profile-avatar rounded-circle d-flex align-items-center justify-content-center border border-indigo text-indigo fw-bold"
+                >
+                  <img
+                    v-if="selectedProfileImage"
+                    :src="selectedProfileImage"
+                    alt="프로필 이미지"
+                  >
+
+                  <span v-else>
+                    {{ authStore.user?.nickname?.charAt(0) || 'D' }}
+                  </span>
                 </div>
                 <span class="d-none d-md-inline text-dark font-medium">
                   {{ authStore.user?.nickname }}님
@@ -69,7 +82,13 @@
                 style="border-radius: 1rem; margin-top: 0.5rem;"
               >
                 <li>
-                  <router-link :to="{ name: 'home' }" class="dropdown-item rounded-3 py-2 text-secondary" @click="isDropdownOpen = false">마이페이지</router-link>
+                  <router-link
+                    :to="{ name: 'mypage' }"
+                    class="dropdown-item rounded-3 py-2 text-secondary"
+                    @click="isDropdownOpen = false"
+                  >
+                    마이페이지
+                  </router-link>
                 </li>
                 <li>
                   <hr class="dropdown-divider">
@@ -94,11 +113,24 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import logoImg from '@/assets/images/common/Logo.png'
+import profile1Img from '@/assets/images/profile/profile1.png'
+import profile2Img from '@/assets/images/profile/profile2.png'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
+
+const profileImages = {
+  profile1: profile1Img,
+  profile2: profile2Img,
+}
+
+const selectedProfileImage = computed(() => {
+  const imageKey = authStore.mypage?.profile?.profile_image
+
+  return profileImages[imageKey] || ''
+})
 
 const isDropdownOpen = ref(false)
 const isMobileMenuOpen = ref(false)
@@ -117,4 +149,22 @@ const handleLogout = () => {
 <style scoped>
 .text-indigo { color: #5c4eff !important; }
 .border-indigo { border-color: #5c4eff !important; }
+.navbar-profile-avatar {
+  width: 36px;
+  height: 36px;
+  background-color: #e0e7ff;
+  overflow: hidden;
+}
+
+.navbar-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.navbar-profile-avatar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 </style>

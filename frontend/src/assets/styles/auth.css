@@ -211,7 +211,7 @@
 }
 
 /* 버튼 */
-.submit-btn {
+.auth-card .submit-btn {
   width: 100%;
   height: 40px;
   border: none;
@@ -224,10 +224,9 @@
   box-shadow: 0 4px 10px rgba(207, 195, 252, 0.28);
 }
 
-.signup-card .submit-btn {
+.auth-card.signup-card .submit-btn {
   margin-top: 12px;
 }
-
 /* 하단 링크 */
 .link-text {
   margin-top: 18px;

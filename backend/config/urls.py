@@ -7,5 +7,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/v1/accounts/', include('accounts.urls')),
     path('api/v1/trends/tech-stacks/', tech_stack_trend_list, name='tech-stack-trends'),
-
+    path('api/v1/dbti/', include('dbti.urls')),
 ]

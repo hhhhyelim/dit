@@ -9,7 +9,7 @@
   max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 210px 1fr;
   gap: 24px;
   align-items: start;
 }
@@ -49,6 +49,7 @@
   color: #777777;
   font-size: 11px;
   line-height: 1.5;
+  white-space: nowrap;
 }
 
 .sidebar-menu {
@@ -83,135 +84,161 @@
 /* 상단 프로필 요약 카드 */
 
 .profile-summary-card {
-  min-height: 170px;
-  padding: 30px 38px;
-  border-radius: 28px;
-  background: #ffffff;
-  box-shadow: 0 16px 30px rgba(34, 38, 75, 0.1);
-  display: grid;
-  grid-template-columns: 120px 1fr 120px 120px;
+  display: flex;
   align-items: center;
-  gap: 24px;
-  box-sizing: border-box;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid #eef1f8;
+  width: 100%;
+}
+
+.profile-main-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-grow: 1;
 }
 
 .profile-character {
-  width: 104px;
-  height: 104px;
-  border-radius: 34px;
-  background: #cfc3fc;
-  color: #ffffff;
-  font-size: 42px;
-  font-weight: 900;
+  width: 100px;
+  height: 100px;
+  border-radius: 1.5rem;
+  background-color: #e0e7ff;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  flex-shrink: 0;
 }
-
 .profile-character img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
-
 .profile-character span {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #5c4eff;
+}
+
+.profile-user {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
 }
-
-.profile-user h2 {
-  margin: 0;
-  color: #222222;
-  font-size: 24px;
-  font-weight: 900;
-}
-
 .name-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
-
+.name-row h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2d3748;
+  margin: 0;
+}
 .edit-icon-btn {
+  background: none;
   border: none;
-  background: transparent;
-  color: #777777;
-  font-size: 14px;
-  font-weight: 900;
+  color: #adb5bd;
   cursor: pointer;
 }
-
 .profile-email {
-  margin: 6px 0 4px;
-  color: #777777;
-  font-size: 13px;
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
 }
-
 .profile-bio {
-  margin: 0 0 12px;
-  color: #555555;
-  font-size: 12px;
-  line-height: 1.5;
-  word-break: keep-all;
+  font-size: 0.85rem;
+  color: #4a5568;
+  margin: 0;
 }
 
+/* DBTI 정렬 규칙 (한 줄 고정) */
 .dbti-type-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
 }
-
 .dbti-type-label {
-  color: #444444;
-  font-size: 13px;
-  font-weight: 900;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #2d3748;
+  white-space: nowrap;
 }
-
 .dbti-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 72px;
-  height: 28px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: #f0eaff;
-  color: #6b55d8;
-  font-size: 12px;
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
   font-weight: 800;
+  white-space: nowrap;
+  background-color: #f4f5f7;
+  color: #8a94a6;
 }
-
 .dbti-badge-active {
-  background: #6b55d8;
-  color: #ffffff;
+  background-color: #e0e7ff;
+  color: #5c4eff;
 }
 
-.profile-stat {
-  min-height: 72px;
-  border-left: 1px solid #e8e8ef;
+/* 오른쪽 통계 그룹 레이아웃 */
+.profile-stats-group {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
 }
-
-.profile-user + .profile-stat {
-  border-left: none;
+.profile-stat {
+  min-width: 120px;
+  text-align: center;
+  padding: 0 1.5rem;
+  border: none !important;
 }
-
-.profile-stat span {
-  margin-bottom: 10px;
+.profile-stat > span {
+  display: block;
+  font-size: 0.8rem;
   color: #888888;
-  font-size: 12px;
-  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.profile-stat strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #2d3748;
 }
 
-.profile-stat strong {
-  color: #222222;
-  font-size: 18px;
-  font-weight: 900;
+/* 중앙 세로선 */
+.divider-right {
+  position: relative;
+}
+.divider-right::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 15%;
+  width: 1px;
+  height: 70%;
+  background-color: #e2e8f0;
+}
+
+/* 강조 텍스트 */
+.highlight-count {
+  color: #5c4eff !important;
+  font-size: 1.35rem !important;
+  white-space: nowrap;
+}
+.unit {
+  font-size: 0.85rem;
+  color: #2d3748;
+  font-weight: 700;
+  margin-left: 2px;
 }
 
 /* DBTI 안내 배너 */
@@ -951,19 +978,6 @@
 
   .mypage-layout {
     grid-template-columns: 1fr;
-  }
-
-  .profile-summary-card {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-stat {
-    border-left: none;
-    border-top: 1px solid #e8e8ef;
-  }
-
-  .profile-user + .profile-stat {
-    border-top: none;
   }
 
   .dbti-banner {

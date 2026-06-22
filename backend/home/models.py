@@ -1,3 +1,11 @@
 from django.db import models
 
-# Create your models here.
+class TrendData(models.Model):
+    year = models.IntegerField()
+    rank = models.IntegerField()
+    language = models.CharField(max_length=50)
+    usage_percent = models.FloatField()
+    source = models.CharField(max_length=100)
+
+    class Meta:
+        ordering = ['rank']

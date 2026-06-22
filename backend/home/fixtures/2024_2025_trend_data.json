@@ -1,0 +1,1003 @@
+[
+  {
+    "model": "home.trenddata",
+    "pk": 1,
+    "fields": {
+      "year": 2024,
+      "rank": 1,
+      "language": "JavaScript",
+      "usage_percent": 62.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 2,
+    "fields": {
+      "year": 2024,
+      "rank": 2,
+      "language": "HTML/CSS",
+      "usage_percent": 52.9,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 3,
+    "fields": {
+      "year": 2024,
+      "rank": 3,
+      "language": "Python",
+      "usage_percent": 51.0,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 4,
+    "fields": {
+      "year": 2024,
+      "rank": 4,
+      "language": "SQL",
+      "usage_percent": 51.0,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 5,
+    "fields": {
+      "year": 2024,
+      "rank": 5,
+      "language": "TypeScript",
+      "usage_percent": 38.5,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 6,
+    "fields": {
+      "year": 2024,
+      "rank": 6,
+      "language": "Bash/Shell",
+      "usage_percent": 33.9,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 7,
+    "fields": {
+      "year": 2024,
+      "rank": 7,
+      "language": "Java",
+      "usage_percent": 30.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 8,
+    "fields": {
+      "year": 2024,
+      "rank": 8,
+      "language": "C#",
+      "usage_percent": 27.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 9,
+    "fields": {
+      "year": 2024,
+      "rank": 9,
+      "language": "C++",
+      "usage_percent": 23.0,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 10,
+    "fields": {
+      "year": 2024,
+      "rank": 10,
+      "language": "C",
+      "usage_percent": 20.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 11,
+    "fields": {
+      "year": 2024,
+      "rank": 11,
+      "language": "PHP",
+      "usage_percent": 18.2,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 12,
+    "fields": {
+      "year": 2024,
+      "rank": 12,
+      "language": "PowerShell",
+      "usage_percent": 13.8,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 13,
+    "fields": {
+      "year": 2024,
+      "rank": 13,
+      "language": "Go",
+      "usage_percent": 13.5,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 14,
+    "fields": {
+      "year": 2024,
+      "rank": 14,
+      "language": "Rust",
+      "usage_percent": 12.6,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 15,
+    "fields": {
+      "year": 2024,
+      "rank": 15,
+      "language": "Kotlin",
+      "usage_percent": 9.4,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 16,
+    "fields": {
+      "year": 2024,
+      "rank": 16,
+      "language": "Lua",
+      "usage_percent": 6.2,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 17,
+    "fields": {
+      "year": 2024,
+      "rank": 17,
+      "language": "Dart",
+      "usage_percent": 6.0,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 18,
+    "fields": {
+      "year": 2024,
+      "rank": 18,
+      "language": "Assembly",
+      "usage_percent": 5.4,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 19,
+    "fields": {
+      "year": 2024,
+      "rank": 19,
+      "language": "Ruby",
+      "usage_percent": 5.2,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 20,
+    "fields": {
+      "year": 2024,
+      "rank": 20,
+      "language": "Swift",
+      "usage_percent": 4.7,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 21,
+    "fields": {
+      "year": 2024,
+      "rank": 21,
+      "language": "R",
+      "usage_percent": 4.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 22,
+    "fields": {
+      "year": 2024,
+      "rank": 22,
+      "language": "Visual Basic",
+      "usage_percent": 4.2,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 23,
+    "fields": {
+      "year": 2024,
+      "rank": 23,
+      "language": "MATLAB",
+      "usage_percent": 4.0,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 24,
+    "fields": {
+      "year": 2024,
+      "rank": 24,
+      "language": "VBA",
+      "usage_percent": 3.7,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 25,
+    "fields": {
+      "year": 2024,
+      "rank": 25,
+      "language": "Groovy",
+      "usage_percent": 3.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 26,
+    "fields": {
+      "year": 2024,
+      "rank": 26,
+      "language": "Scala",
+      "usage_percent": 2.6,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 27,
+    "fields": {
+      "year": 2024,
+      "rank": 27,
+      "language": "Perl",
+      "usage_percent": 2.5,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 28,
+    "fields": {
+      "year": 2024,
+      "rank": 28,
+      "language": "GDScript",
+      "usage_percent": 2.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 29,
+    "fields": {
+      "year": 2024,
+      "rank": 29,
+      "language": "Objective-C",
+      "usage_percent": 2.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 30,
+    "fields": {
+      "year": 2024,
+      "rank": 30,
+      "language": "Elixir",
+      "usage_percent": 2.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 31,
+    "fields": {
+      "year": 2024,
+      "rank": 31,
+      "language": "Haskell",
+      "usage_percent": 2.0,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 32,
+    "fields": {
+      "year": 2024,
+      "rank": 32,
+      "language": "Delphi",
+      "usage_percent": 1.8,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 33,
+    "fields": {
+      "year": 2024,
+      "rank": 33,
+      "language": "MicroPython",
+      "usage_percent": 1.6,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 34,
+    "fields": {
+      "year": 2024,
+      "rank": 34,
+      "language": "Lisp",
+      "usage_percent": 1.5,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 35,
+    "fields": {
+      "year": 2024,
+      "rank": 35,
+      "language": "Clojure",
+      "usage_percent": 1.2,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 36,
+    "fields": {
+      "year": 2024,
+      "rank": 36,
+      "language": "Julia",
+      "usage_percent": 1.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 37,
+    "fields": {
+      "year": 2024,
+      "rank": 37,
+      "language": "Zig",
+      "usage_percent": 1.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 38,
+    "fields": {
+      "year": 2024,
+      "rank": 38,
+      "language": "Fortran",
+      "usage_percent": 1.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 39,
+    "fields": {
+      "year": 2024,
+      "rank": 39,
+      "language": "Solidity",
+      "usage_percent": 1.1,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 40,
+    "fields": {
+      "year": 2024,
+      "rank": 40,
+      "language": "Ada",
+      "usage_percent": 0.9,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 41,
+    "fields": {
+      "year": 2024,
+      "rank": 41,
+      "language": "Erlang",
+      "usage_percent": 0.9,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 42,
+    "fields": {
+      "year": 2024,
+      "rank": 42,
+      "language": "F#",
+      "usage_percent": 0.9,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 43,
+    "fields": {
+      "year": 2024,
+      "rank": 43,
+      "language": "Apex",
+      "usage_percent": 0.8,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 44,
+    "fields": {
+      "year": 2024,
+      "rank": 44,
+      "language": "Prolog",
+      "usage_percent": 0.8,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 45,
+    "fields": {
+      "year": 2024,
+      "rank": 45,
+      "language": "OCaml",
+      "usage_percent": 0.8,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 46,
+    "fields": {
+      "year": 2024,
+      "rank": 46,
+      "language": "Cobol",
+      "usage_percent": 0.7,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 47,
+    "fields": {
+      "year": 2024,
+      "rank": 47,
+      "language": "Crystal",
+      "usage_percent": 0.4,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 48,
+    "fields": {
+      "year": 2024,
+      "rank": 48,
+      "language": "Nim",
+      "usage_percent": 0.4,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 49,
+    "fields": {
+      "year": 2024,
+      "rank": 49,
+      "language": "Zephyr",
+      "usage_percent": 0.3,
+      "source": "Stack Overflow Developer Survey 2024"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 50,
+    "fields": {
+      "year": 2025,
+      "rank": 1,
+      "language": "JavaScript",
+      "usage_percent": 66.0,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 51,
+    "fields": {
+      "year": 2025,
+      "rank": 2,
+      "language": "HTML/CSS",
+      "usage_percent": 61.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 52,
+    "fields": {
+      "year": 2025,
+      "rank": 3,
+      "language": "SQL",
+      "usage_percent": 58.6,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 53,
+    "fields": {
+      "year": 2025,
+      "rank": 4,
+      "language": "Python",
+      "usage_percent": 57.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 54,
+    "fields": {
+      "year": 2025,
+      "rank": 5,
+      "language": "Bash/Shell",
+      "usage_percent": 48.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 55,
+    "fields": {
+      "year": 2025,
+      "rank": 6,
+      "language": "TypeScript",
+      "usage_percent": 43.6,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 56,
+    "fields": {
+      "year": 2025,
+      "rank": 7,
+      "language": "Java",
+      "usage_percent": 29.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 57,
+    "fields": {
+      "year": 2025,
+      "rank": 8,
+      "language": "C#",
+      "usage_percent": 27.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 58,
+    "fields": {
+      "year": 2025,
+      "rank": 9,
+      "language": "C++",
+      "usage_percent": 23.5,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 59,
+    "fields": {
+      "year": 2025,
+      "rank": 10,
+      "language": "PowerShell",
+      "usage_percent": 23.2,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 60,
+    "fields": {
+      "year": 2025,
+      "rank": 11,
+      "language": "C",
+      "usage_percent": 22.0,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 61,
+    "fields": {
+      "year": 2025,
+      "rank": 12,
+      "language": "PHP",
+      "usage_percent": 18.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 62,
+    "fields": {
+      "year": 2025,
+      "rank": 13,
+      "language": "Go",
+      "usage_percent": 16.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 63,
+    "fields": {
+      "year": 2025,
+      "rank": 14,
+      "language": "Rust",
+      "usage_percent": 14.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 64,
+    "fields": {
+      "year": 2025,
+      "rank": 15,
+      "language": "Kotlin",
+      "usage_percent": 10.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 65,
+    "fields": {
+      "year": 2025,
+      "rank": 16,
+      "language": "Lua",
+      "usage_percent": 9.2,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 66,
+    "fields": {
+      "year": 2025,
+      "rank": 17,
+      "language": "Assembly",
+      "usage_percent": 7.1,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 67,
+    "fields": {
+      "year": 2025,
+      "rank": 18,
+      "language": "Ruby",
+      "usage_percent": 6.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 68,
+    "fields": {
+      "year": 2025,
+      "rank": 19,
+      "language": "Dart",
+      "usage_percent": 5.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 69,
+    "fields": {
+      "year": 2025,
+      "rank": 20,
+      "language": "Swift",
+      "usage_percent": 5.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 70,
+    "fields": {
+      "year": 2025,
+      "rank": 21,
+      "language": "R",
+      "usage_percent": 4.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 71,
+    "fields": {
+      "year": 2025,
+      "rank": 22,
+      "language": "Groovy",
+      "usage_percent": 4.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 72,
+    "fields": {
+      "year": 2025,
+      "rank": 23,
+      "language": "Visual Basic (.Net)",
+      "usage_percent": 4.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 73,
+    "fields": {
+      "year": 2025,
+      "rank": 24,
+      "language": "VBA",
+      "usage_percent": 4.2,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 74,
+    "fields": {
+      "year": 2025,
+      "rank": 25,
+      "language": "MATLAB",
+      "usage_percent": 3.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 75,
+    "fields": {
+      "year": 2025,
+      "rank": 26,
+      "language": "Perl",
+      "usage_percent": 3.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 76,
+    "fields": {
+      "year": 2025,
+      "rank": 27,
+      "language": "GDScript",
+      "usage_percent": 3.3,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 77,
+    "fields": {
+      "year": 2025,
+      "rank": 28,
+      "language": "Elixir",
+      "usage_percent": 2.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 78,
+    "fields": {
+      "year": 2025,
+      "rank": 29,
+      "language": "Scala",
+      "usage_percent": 2.6,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 79,
+    "fields": {
+      "year": 2025,
+      "rank": 30,
+      "language": "Delphi",
+      "usage_percent": 2.5,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 80,
+    "fields": {
+      "year": 2025,
+      "rank": 31,
+      "language": "Lisp",
+      "usage_percent": 2.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 81,
+    "fields": {
+      "year": 2025,
+      "rank": 32,
+      "language": "MicroPython",
+      "usage_percent": 2.3,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 82,
+    "fields": {
+      "year": 2025,
+      "rank": 33,
+      "language": "Zig",
+      "usage_percent": 2.1,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 83,
+    "fields": {
+      "year": 2025,
+      "rank": 34,
+      "language": "Erlang",
+      "usage_percent": 1.5,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 84,
+    "fields": {
+      "year": 2025,
+      "rank": 35,
+      "language": "Fortran",
+      "usage_percent": 1.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 85,
+    "fields": {
+      "year": 2025,
+      "rank": 36,
+      "language": "Ada",
+      "usage_percent": 1.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 86,
+    "fields": {
+      "year": 2025,
+      "rank": 37,
+      "language": "F#",
+      "usage_percent": 1.3,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 87,
+    "fields": {
+      "year": 2025,
+      "rank": 38,
+      "language": "OCaml",
+      "usage_percent": 1.2,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 88,
+    "fields": {
+      "year": 2025,
+      "rank": 39,
+      "language": "Gleam",
+      "usage_percent": 1.1,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 89,
+    "fields": {
+      "year": 2025,
+      "rank": 40,
+      "language": "Prolog",
+      "usage_percent": 1.1,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 90,
+    "fields": {
+      "year": 2025,
+      "rank": 41,
+      "language": "COBOL",
+      "usage_percent": 1.0,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.trenddata",
+    "pk": 91,
+    "fields": {
+      "year": 2025,
+      "rank": 42,
+      "language": "Mojo",
+      "usage_percent": 0.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  }
+]

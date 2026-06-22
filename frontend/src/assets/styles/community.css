@@ -294,8 +294,8 @@
   gap: 12px;
 }
 
-.cancel-btn,
-.submit-btn {
+.community-form-card .cancel-btn,
+.community-form-card .submit-btn {
   width: 130px;
   height: 38px;
   border-radius: 10px;
@@ -304,13 +304,13 @@
   cursor: pointer;
 }
 
-.cancel-btn {
+.community-form-card .cancel-btn {
   border: 1px solid #eeeef5;
   background: #ffffff;
   color: #777777;
 }
 
-.submit-btn {
+.community-form-card .submit-btn {
   border: none;
   background: #7b61ff;
   color: #ffffff;

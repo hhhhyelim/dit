@@ -1,6 +1,6 @@
 <template>
-  <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom sticky-top px-3">
-    <div class="container-fluid max-w-7xl">
+  <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom sticky-top dit-navbar">
+    <div class="container-fluid dit-nav-inner">
       
       <RouterLink :to="{ name: 'home' }" class="navbar-brand py-0 d-flex align-items-center">
         <img 
@@ -22,7 +22,7 @@
         class="collapse navbar-collapse" 
         :class="{ 'show': isMobileMenuOpen }"
       >
-        <ul class="navbar-nav mx-auto mb-2 mb-sm-0 gap-3">
+        <ul class="navbar-nav ms-auto me-4 mb-2 mb-sm-0 gap-3">
           <li class="nav-item">
             <RouterLink 
               :to="{ name: 'dbti-main' }" 
@@ -172,6 +172,50 @@ const handleLogout = () => {
 </script>
 
 <style scoped>
+.dit-navbar {
+  height: 64px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dit-nav-inner {
+  max-width: 1320px;
+  height: 100%;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.navbar-brand {
+  margin-right: 0;
+}
+
+.nav-link {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  color: #5c4eff !important;
+}
+
+.nav-link.active {
+  color: #5c4eff !important;
+  font-weight: 900 !important;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #5c4eff;
+  border-color: #5c4eff;
+  color: #ffffff;
+}
+
+.btn-outline-secondary:active {
+  background-color: #4638e8 !important;
+  border-color: #4638e8 !important;
+  color: #ffffff !important;
+}
+
 .text-indigo { color: #5c4eff !important; }
 .border-indigo { border-color: #5c4eff !important; }
 .navbar-profile-avatar {

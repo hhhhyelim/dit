@@ -1,0 +1,76 @@
+<template>
+  <div class="card border-0 shadow-sm p-4 p-md-5 rounded-5 bg-white mb-5 position-relative">
+    
+    <div class="position-absolute top-0 end-0 mt-4 me-4">
+      <button 
+        type="button" 
+        class="btn btn-outline-secondary rounded-pill px-3 py-2 btn-sm d-flex align-items-center gap-2 font-medium"
+        @click="$emit('save')"
+      >
+        <span>💾</span> 저장하기
+      </button>
+    </div>
+
+    <div class="row align-items-center mt-3 mt-md-0">
+      <div class="col-12 col-md-4 text-center mb-4 mb-md-0">
+        <div class="result-avatar-box mx-auto shadow-sm">🎨🤖</div>
+      </div>
+      
+      <div class="col-12 col-md-8">
+        <span class="text-indigo fw-bold fs-6">{{ resultData.name }}</span>
+        <h1 class="fw-black text-dark display-5 my-1">{{ resultData.code }}</h1>
+        <p class="text-secondary fw-medium fs-5 mb-4">{{ resultData.description }}</p>
+        
+        <hr class="my-4 opacity-50" />
+
+        <div class="mb-4">
+          <h5 class="fw-bold text-dark mb-3">✦ 강점</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li v-for="(strength, idx) in resultData.strengths" :key="idx" class="text-secondary fw-medium d-flex gap-2">
+              <span class="text-indigo">•</span> {{ strength }}
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="fw-bold text-dark mb-3">💡 추천 프로젝트</h5>
+          <div class="d-flex flex-wrap gap-2">
+            <span 
+              v-for="(project, idx) in resultData.projects" 
+              :key="idx"
+              class="badge bg-indigo-light text-indigo rounded-pill px-3 py-2 border border-indigo-subtle fw-semibold"
+            >
+              # {{ project }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+defineProps({
+  resultData: {
+    type: Object,
+    required: true
+  }
+})
+
+defineEmits(['save'])
+</script>
+
+<style scoped>
+.text-indigo { color: #5c4eff !important; }
+.bg-indigo-light { background-color: #e0e7ff !important; }
+.result-avatar-box {
+  width: 180px;
+  height: 180px;
+  background-color: #f0f3ff;
+  border-radius: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+}
+</style>

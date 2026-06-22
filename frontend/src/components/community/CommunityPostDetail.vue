@@ -7,23 +7,39 @@
     <div class="detail-title-row">
       <h1>{{ post.title }}</h1>
 
-      <div class="detail-menu">
+      <div
+        v-if="isAuthor"
+        class="detail-more-wrap"
+      >
         <button
-          v-if="isAuthor"
           type="button"
-          @click="$emit('edit-post')"
+          class="detail-more-btn"
+          @click="toggleMenu"
         >
-          수정하기
+          ⋮
         </button>
 
-        <button
-          v-if="isAuthor"
-          type="button"
-          class="danger"
-          @click="$emit('delete-post')"
+        <div
+          v-if="isMenuOpen"
+          class="detail-dropdown"
         >
-          삭제하기
-        </button>
+          <button
+            type="button"
+            @click="onEdit"
+          >
+            <span>✎</span>
+            수정하기
+          </button>
+
+          <button
+            type="button"
+            class="danger"
+            @click="onDelete"
+          >
+            <span>🗑</span>
+            삭제하기
+          </button>
+        </div>
       </div>
     </div>
 
@@ -53,7 +69,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 
 import profile1Img from '@/assets/images/profile/profile1.png'
@@ -66,9 +82,11 @@ const props = defineProps({
   },
 })
 
-defineEmits(['edit-post', 'delete-post'])
+const emit = defineEmits(['edit-post', 'delete-post'])
 
 const authStore = useAuthStore()
+
+const isMenuOpen = ref(false)
 
 const profileImages = {
   profile1: profile1Img,
@@ -94,4 +112,18 @@ const formattedDate = computed(() => {
 
   return props.post.created_at.slice(0, 16).replace('T', ' ')
 })
+
+const toggleMenu = function () {
+  isMenuOpen.value = !isMenuOpen.value
+}
+
+const onEdit = function () {
+  isMenuOpen.value = false
+  emit('edit-post')
+}
+
+const onDelete = function () {
+  isMenuOpen.value = false
+  emit('delete-post')
+}
 </script>

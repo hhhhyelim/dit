@@ -1,3 +1,7 @@
+/* =========================
+  Community Common Layout
+========================= */
+
 .community-page,
 .community-detail-page {
   min-height: calc(100vh - 72px);
@@ -6,15 +10,15 @@
   box-sizing: border-box;
 }
 
-.community-container {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
+.community-container,
 .community-detail-container {
   max-width: 760px;
   margin: 0 auto;
 }
+
+/* =========================
+  Hero
+========================= */
 
 .community-hero {
   padding: 54px 0 72px;
@@ -34,75 +38,111 @@
   font-size: 14px;
 }
 
+/* =========================
+  Category Tabs
+========================= */
+
 .community-tabs {
-  margin-bottom: 18px;
-  padding: 12px;
-  border-radius: 18px;
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  border-radius: 0;
   background: #ffffff;
-  box-shadow: 0 12px 28px rgba(34, 38, 75, 0.08);
+  box-shadow: 0 12px 26px rgba(34, 38, 75, 0.06);
   display: flex;
   justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 14px;
+  flex-wrap: nowrap;
 }
 
 .community-tabs button {
-  height: 38px;
+  min-width: 112px;
+  height: 42px;
   padding: 0 18px;
   border: 1px solid #eeeef5;
   border-radius: 999px;
   background: #ffffff;
-  color: #555555;
+  color: #333333;
   font-size: 12px;
   font-weight: 900;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: 0.15s ease;
 }
 
 .community-tabs button span {
-  margin-right: 6px;
+  margin-right: 0;
 }
 
 .community-tabs button.active {
   border-color: #7b61ff;
-  background: #7b61ff;
+  background: linear-gradient(135deg, #8d6bff 0%, #6f4dff 100%);
   color: #ffffff;
+  box-shadow: 0 10px 18px rgba(123, 97, 255, 0.28);
 }
 
+.community-tabs button:hover {
+  transform: translateY(-1px);
+}
+
+/* =========================
+  Board
+========================= */
+
 .community-board {
-  padding: 26px 28px;
-  border-radius: 22px;
+  padding: 28px 32px 20px;
+  border-radius: 0;
   background: #ffffff;
-  box-shadow: 0 16px 34px rgba(34, 38, 75, 0.1);
-  border: 1px solid #eeeef5;
+  box-shadow: 0 16px 34px rgba(34, 38, 75, 0.06);
+  border: 1px solid #f0eef8;
 }
 
 .board-header {
   margin-bottom: 22px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
 .board-header h2 {
-  margin: 0;
-  color: #222222;
-  font-size: 18px;
+  margin: 0 0 6px;
+  color: #111111;
+  font-size: 19px;
   font-weight: 900;
+  letter-spacing: -0.4px;
+}
+
+.board-count {
+  margin: 0;
+  color: #777777;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .write-btn {
-  height: 34px;
-  padding: 0 16px;
+  height: 40px;
+  padding: 0 18px;
   border: none;
-  border-radius: 999px;
-  background: #7b61ff;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #8d6bff 0%, #6f4dff 100%);
   color: #ffffff;
   font-size: 12px;
   font-weight: 900;
   cursor: pointer;
+  box-shadow: 0 10px 18px rgba(123, 97, 255, 0.28);
+  transition: 0.15s ease;
 }
 
-/* 게시글 목록 */
+.write-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* =========================
+  Post List
+========================= */
 
 .post-list {
   display: flex;
@@ -110,12 +150,12 @@
 }
 
 .post-item {
-  min-height: 68px;
-  padding: 14px 0;
+  min-height: 66px;
+  padding: 13px 0;
   border-bottom: 1px solid #eeeef5;
   display: grid;
-  grid-template-columns: 46px 1fr 52px;
-  gap: 12px;
+  grid-template-columns: 42px 1fr 54px;
+  gap: 14px;
   align-items: center;
   cursor: pointer;
 }
@@ -125,63 +165,86 @@
 }
 
 .post-item:hover .post-content h3 {
-  color: #6b55d8;
+  color: #6f4dff;
 }
 
 .post-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 12px;
-  background: #e8f5ff;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .post-icon.free {
-  background: #e6fbff;
+  background: #dffaff;
 }
 
 .post-icon.question {
-  background: #eef0ff;
-}
-
-.post-icon.project {
   background: #f0eaff;
 }
 
+.post-icon.project {
+  background: #fff0e7;
+}
+
 .post-icon.info {
-  background: #eef5ff;
+  background: #eef4ff;
 }
 
 .post-content h3 {
   margin: 0 0 7px;
-  color: #222222;
+  color: #111111;
   font-size: 13px;
   font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
 }
 
 .post-meta {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 
 .post-meta span {
-  color: #888888;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
-.post-meta span:first-child {
-  color: #7b61ff;
+.post-category {
+  display: inline-flex;
+  align-items: center;
+}
+
+.post-category.free {
+  color: #27b9c8;
+}
+
+.post-category.question {
+  color: #6b55d8;
+}
+
+.post-category.project {
+  color: #ff8a3d;
+}
+
+.post-category.info {
+  color: #4f7df3;
+}
+
+.post-author {
+  color: #777777;
 }
 
 .post-comment {
-  color: #777777;
+  color: #6f6f7a;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   text-align: right;
+  white-space: nowrap;
 }
 
 .empty-post,
@@ -195,6 +258,7 @@
 
 .more-post-btn {
   height: 34px;
+  min-width: 120px;
   margin: 22px auto 0;
   padding: 0 24px;
   border: 1px solid #eeeef5;
@@ -204,10 +268,28 @@
   font-size: 12px;
   font-weight: 900;
   cursor: pointer;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-/* 글쓰기 폼 */
+.more-post-btn:hover {
+  background: #f8f5ff;
+  color: #6f4dff;
+}
+
+.post-end-message {
+  margin: 22px 0 0;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* =========================
+  Create / Edit Form
+========================= */
 
 .community-form-card {
   padding: 36px 42px;
@@ -316,7 +398,9 @@
   color: #ffffff;
 }
 
-/* 상세 */
+/* =========================
+  Detail
+========================= */
 
 .detail-section {
   display: flex;
@@ -359,27 +443,69 @@
   line-height: 1.4;
 }
 
-.detail-menu {
-  display: flex;
-  gap: 8px;
+.detail-more-wrap {
+  position: relative;
   flex-shrink: 0;
 }
 
-.detail-menu button {
-  height: 30px;
-  padding: 0 10px;
+.detail-more-btn {
+  width: 32px;
+  height: 32px;
   border: none;
-  border-radius: 8px;
-  background: #f1efff;
-  color: #6b55d8;
-  font-size: 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #7b61ff;
+  font-size: 22px;
   font-weight: 900;
+  line-height: 1;
   cursor: pointer;
+  box-shadow: 0 6px 16px rgba(34, 38, 75, 0.08);
 }
 
-.detail-menu button.danger {
-  background: #fff0f0;
+.detail-more-btn:hover {
+  background: #f4f0ff;
+}
+
+.detail-dropdown {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 118px;
+  padding: 8px;
+  border: 1px solid #eeeef5;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(34, 38, 75, 0.12);
+  z-index: 20;
+}
+
+.detail-dropdown button {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b55d8;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-dropdown button:hover {
+  background: #f4f0ff;
+}
+
+.detail-dropdown button.danger {
   color: #ff5c5c;
+}
+
+.detail-dropdown button.danger:hover {
+  background: #fff0f0;
 }
 
 .detail-author {
@@ -404,6 +530,21 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.detail-avatar img,
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detail-avatar span,
+.comment-avatar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .detail-author strong {
@@ -428,7 +569,9 @@
   white-space: pre-line;
 }
 
-/* 댓글 */
+/* =========================
+  Comments
+========================= */
 
 .comment-card {
   padding: 30px 34px;
@@ -536,6 +679,10 @@
   cursor: pointer;
 }
 
+/* =========================
+  Etc
+========================= */
+
 .community-loading {
   max-width: 760px;
   min-height: 360px;
@@ -549,21 +696,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.board-count {
-  margin: 6px 0 0;
-  color: #999999;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.post-end-message {
-  margin: 22px 0 0;
-  color: #999999;
-  font-size: 12px;
-  font-weight: 800;
-  text-align: center;
 }
 
 .community-home-btn {
@@ -584,24 +716,9 @@
   background: #f4f0ff;
 }
 
-.detail-avatar,
-.comment-avatar {
-  overflow: hidden;
-}
-
-.detail-avatar img,
-.comment-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.detail-avatar span,
-.comment-avatar span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+/* =========================
+  Responsive
+========================= */
 
 @media (max-width: 760px) {
   .community-page,
@@ -612,6 +729,12 @@
   .community-container,
   .community-detail-container {
     max-width: 100%;
+  }
+
+  .community-tabs {
+    overflow-x: auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
   }
 
   .category-select-list {

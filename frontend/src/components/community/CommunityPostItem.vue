@@ -14,8 +14,16 @@
       <h3>{{ post.title }}</h3>
 
       <div class="post-meta">
-        <span>{{ post.category_name }}</span>
-        <span>{{ post.user_nickname }}</span>
+        <span
+            class="post-category"
+            :class="post.category_slug"
+        >
+          {{ post.category_name }}
+        </span>
+
+        <span class="post-author">
+          👤 {{ post.user_nickname }}
+        </span>
       </div>
     </div>
 

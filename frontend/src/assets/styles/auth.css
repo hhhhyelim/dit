@@ -92,7 +92,7 @@
   margin-bottom: 18px;
 }
 
-.auth-card label {
+.auth-card .form-group label {
   display: block;
   margin-bottom: 6px;
   color: #222222;
@@ -100,7 +100,7 @@
   font-weight: 800;
 }
 
-.login-card label {
+.login-card .form-group label {
   margin-bottom: 7px;
 }
 

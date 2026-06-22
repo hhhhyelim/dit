@@ -1,6 +1,7 @@
 @import './base.css';
 @import './styles/variables.css';
 @import './styles/auth.css';
+@import './styles/mypage.css';
 
 * {
   box-sizing: border-box;
@@ -31,64 +32,4 @@ a {
 button,
 input {
   font-family: inherit !important;
-}
-
-/* 이하 팀원분 코드 생략 없이 그대로 유지 */
-.header {
-  width: 100%;
-  height: 72px;
-  padding: 0 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #eef1f8;
-  background: #ffffff;
-}
-
-.logo {
-  color: #3600ff;
-  font-size: 28px;
-  font-weight: 900;
-}
-
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.nav-menu a {
-  color: #333333;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.nav-menu a.router-link-active {
-  color: #3600ff;
-}
-
-.nickname {
-  color: #3600ff;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.nav-menu button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 10px;
-  background: #f1f5ff;
-  color: #3600ff;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
-  .header {
-    padding: 0 24px;
-  }
-
-  .nav-menu {
-    gap: 14px;
-  }
 }

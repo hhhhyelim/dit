@@ -1,13 +1,15 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.shortcuts import get_object_or_404
 from .models import DbtiQuestion, DbtiOption, DbtiType, DbtiCompatibility, DbtiTestResult
 
 # 5-1. DBTI 유형 목록 조회
 # 📄 backend/dbti/views.py 수정
 class DbtiTypeListView(APIView):
+    permission_classes = [AllowAny]
+
     def get(self, request):
         types = DbtiType.objects.all()
         data = []
@@ -26,6 +28,8 @@ class DbtiTypeListView(APIView):
 
 # 5-2. DBTI 유형 상세 조회
 class DbtiTypeDetailView(APIView):
+    permission_classes = [AllowAny]
+
     def get(self, request, code):
         t = get_object_or_404(DbtiType, type_code=code.upper())
         data = {
@@ -43,6 +47,8 @@ class DbtiTypeDetailView(APIView):
 
 # 5-3. DBTI 질문 목록 조회
 class DbtiQuestionListView(APIView):
+    permission_classes = [AllowAny]
+
     def get(self, request):
         questions = DbtiQuestion.objects.all().order_by('question_order')
         data = []
@@ -66,7 +72,7 @@ class DbtiQuestionListView(APIView):
 
 # 5-4. DBTI 검사 결과 생성 및 정밀 다수결 합산 로직
 class DbtiResultCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def post(self, request):
         answers = request.data.get('answers', [])
@@ -111,16 +117,14 @@ class DbtiResultCreateView(APIView):
 
 # 5-5. DBTI 검사 결과 상세 조회
 class DbtiResultDetailView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request, result_id):
         result = get_object_or_404(DbtiTestResult, id=result_id)
 
-        if result.user != request.user:
-            return Response(
-                {"detail": "본인의 검사 결과만 조회할 수 있습니다."},
-                status=status.HTTP_403_FORBIDDEN
-            )
+        # 회원이 만든 결과는 본인만 조회 가능 (비회원 결과는 링크 공유 특성상 그대로 허용)
+        if result.user_id is not None and result.user_id != getattr(request.user, 'id', None):
+            return Response({"detail": "본인의 검사 결과만 조회할 수 있습니다."}, status=status.HTTP_404_NOT_FOUND)
 
         t = result.dbti_type
         
@@ -152,10 +156,9 @@ class DbtiResultDetailView(APIView):
 
 # 5-6. 내 최신 DBTI 결과 조회
 class DbtiLatestResultView(APIView):
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
-        if not request.user.is_authenticated:
-            return Response({"detail": "인증 정보가 제공되지 않았습니다."}, status=status.HTTP_401_UNAUTHORIZED)
-            
         latest_result = DbtiTestResult.objects.filter(user=request.user).order_by('-created_at').first()
         if not latest_result:
             return Response({"detail": "아직 DBTI 검사 결과가 없습니다."}, status=status.HTTP_404_NOT_FOUND)
@@ -164,6 +167,8 @@ class DbtiLatestResultView(APIView):
             "id": latest_result.id,
             "code": latest_result.dbti_type.type_code,
             "name": latest_result.dbti_type.type_name,
+            "description": latest_result.dbti_type.description,
+            "short_description": latest_result.dbti_type.short_description,
             "created_at": latest_result.created_at.strftime("%Y-%m-%dT%H:%M:%S")
         }, status=status.HTTP_200_OK)
 

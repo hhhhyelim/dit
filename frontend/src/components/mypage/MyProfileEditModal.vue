@@ -214,6 +214,9 @@ import { computed, reactive, ref, watch } from 'vue'
 
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
+import profile3Img from '@/assets/images/profile/profile3.png'
+import profile4Img from '@/assets/images/profile/profile4.png'
+
 
 const props = defineProps({
   mypage: {
@@ -237,6 +240,16 @@ const profileImages = [
     id: 'profile2',
     src: profile2Img,
     alt: '기본 프로필 2',
+  },
+    {
+    id: 'profile3',
+    src: profile3Img,
+    alt: '기본 프로필 3',
+  },
+    {
+    id: 'profile4',
+    src: profile4Img,
+    alt: '기본 프로필 4',
   },
 ]
 

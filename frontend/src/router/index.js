@@ -6,6 +6,7 @@ import SignupView from '../views/SignupView.vue'
 
 import MyPageView from '@/views/MyPageView.vue'
 import MyPageTestsView from '@/views/MyPageTestsView.vue'
+import MyPageSavedProjectsView from '@/views/MyPageSavedProjectsView.vue'
 
 import ProjectRecommendView from '@/views/ProjectRecommendView.vue'
 import CommunityListView from '@/views/community/CommunityListView.vue'
@@ -25,6 +26,7 @@ const routes = [
   
   // mypage
   { path: '/mypage', name: 'mypage', component: MyPageView },
+  { path: '/mypage/saved', name: 'mypage-saved', component: MyPageSavedProjectsView },
   { path: '/mypage/tests', name: 'mypage-tests', component: MyPageTestsView },
 
   

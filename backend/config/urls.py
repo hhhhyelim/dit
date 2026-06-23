@@ -14,6 +14,8 @@ urlpatterns = [
     path('api/v1/dbti/', include('dbti.urls')),
     path('api/v1/community/', include('community.urls')),
     path('api/v1/mypage/dbti-results/', DbtiUserResultsListView.as_view(), name='mypage-dbti-results'),
+    path('api/v1/recommendations/', include('recommendations.urls')),
+    path('api/v1/projects/', include('projects.urls')),
 ]
 
 if settings.DEBUG:

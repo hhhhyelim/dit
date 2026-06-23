@@ -9,7 +9,8 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
-
+import os 
+from dotenv import load_dotenv
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -53,6 +54,7 @@ INSTALLED_APPS = [
     'projects',
     'home',
     'community',
+    'recommendations',
 ]
 
 # django.contrib.sites 앱을 쓸 때 필요한 고유 ID 설정 (파일 아무 데나 추가)
@@ -160,7 +162,7 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',
+        'rest_framework.permissions.IsAuthenticated',
     ],
 }
 
@@ -171,3 +173,12 @@ MEDIA_URL = '/media/'
 
 # 실제 컴퓨터 상에서 미디어 파일이 저장되는 물리적 절대 경로
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+load_dotenv()
+
+GMS_KEY = os.getenv('GMS_KEY')
+GMS_API_URL = os.getenv(
+    'GMS_API_URL',
+    'https://gms.ssafy.io/gmsapi/api.openai.com/v1/chat/completions'
+)
+GMS_MODEL = os.getenv('GMS_MODEL', 'gpt-5-nano')

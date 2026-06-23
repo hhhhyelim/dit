@@ -15,7 +15,7 @@
         title="대화 다시 시작하기"
         @click="emit('reset-session')"
       >
-        ⟲ 새로고침
+        ⟲ 대화 초기화
       </button>
     </div>
 
@@ -29,11 +29,15 @@
       <!-- 그룹 선택 UI -->
       <div v-if="quickOptions.length && !isLoading" class="quick-option-groups">
         <div
-          v-for="group in quickOptions"
+          v-for="(group, idx) in quickOptions"
           :key="group.group"
           class="quick-option-group"
+          :class="{ 'has-divider': idx > 0 }"
         >
-          <span class="quick-option-group-label">{{ group.group }}</span>
+          <span class="quick-option-group-label">
+            <span class="quick-option-group-icon">{{ groupIcon(group.group) }}</span>
+            {{ group.group }}
+          </span>
           <div class="quick-option-list">
             <button
               v-for="option in groupOptionsWithSkip(group)"
@@ -47,16 +51,6 @@
             </button>
           </div>
         </div>
-
-        <!-- 제출 버튼 -->
-        <button
-          v-if="allGroupsSelected"
-          type="button"
-          class="submit-selection-btn"
-          @click="submitGroupSelections"
-        >
-          추천받기 →
-        </button>
       </div>
 
       <div v-if="isLoading" class="loading-row">
@@ -100,6 +94,15 @@ const emit = defineEmits(['send-message', 'select-option', 'reset-session'])
 const inputMessage = ref('')
 const selectedGroups = ref({}) // { '프로젝트 종류': { label: '웹앱', value: '웹앱' } }
 
+const GROUP_ICONS = {
+  '프로젝트 종류': '📱',
+  '예상 기간': '⏱',
+  '목적': '🎯',
+  '난이도': '🔥',
+}
+
+const groupIcon = (groupName) => GROUP_ICONS[groupName] || '✨'
+
 // 각 그룹에 '선택 안함' 추가
 const groupOptionsWithSkip = (group) => [
   ...group.options,
@@ -117,6 +120,10 @@ const selectGroupOption = (groupName, option) => {
     ...selectedGroups.value,
     [groupName]: option,
   }
+
+  if (allGroupsSelected.value) {
+    inputMessage.value = buildSelectionSummary()
+  }
 }
 
 // 모든 그룹 선택됐는지
@@ -126,15 +133,12 @@ const allGroupsSelected = computed(() => {
   )
 })
 
-// 선택 제출
-const submitGroupSelections = () => {
-  const summary = Object.entries(selectedGroups.value)
+// 선택된 조건을 입력창에 채울 문구로 변환
+const buildSelectionSummary = () => {
+  return Object.entries(selectedGroups.value)
     .filter(([, opt]) => opt.value !== '__skip__')
     .map(([group, opt]) => `${group}: ${opt.label}`)
     .join(', ')
-
-  selectedGroups.value = {}
-  emit('send-message', summary)
 }
 
 const emitSendMessage = () => {
@@ -276,22 +280,40 @@ const emitSendMessage = () => {
 
 /* 그룹 선택 */
 .quick-option-groups {
+  margin: 8px 0 18px 48px;
+  max-width: 70%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #eeeef5;
+  box-shadow: 0 4px 14px rgba(34, 38, 75, 0.05);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin: 8px 0 18px 48px;
 }
 
 .quick-option-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+}
+
+.quick-option-group.has-divider {
+  padding-top: 14px;
+  border-top: 1px solid #f2f0fa;
 }
 
 .quick-option-group-label {
-  font-size: 11px;
-  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
   color: #888888;
+}
+
+.quick-option-group-icon {
+  font-size: 14px;
 }
 
 .quick-option-list {
@@ -301,42 +323,30 @@ const emitSendMessage = () => {
 }
 
 .quick-option-btn {
-  min-width: 80px;
-  border: 1px solid #ded6ff;
-  border-radius: 12px;
-  padding: 8px 14px;
-  background-color: #f0eaff;
-  color: #6b55d8;
+  min-width: 0;
+  border: 1px solid #e5e5ec;
+  border-radius: 999px;
+  padding: 9px 16px;
+  background-color: #ffffff;
+  color: #555555;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }
 
-.quick-option-btn:hover { background-color: #ded6ff; }
+.quick-option-btn:hover {
+  background-color: #f8f6ff;
+  border-color: #ded6ff;
+  color: #6b55d8;
+}
 
 .quick-option-btn.selected {
   background-color: #6b55d8;
   color: #ffffff;
   border-color: #6b55d8;
+  box-shadow: 0 4px 10px rgba(107, 85, 216, 0.3);
 }
-
-/* 제출 버튼 */
-.submit-selection-btn {
-  align-self: flex-start;
-  margin-top: 4px;
-  padding: 10px 24px;
-  border: none;
-  border-radius: 999px;
-  background: #6b55d8;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 900;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.submit-selection-btn:hover { background: #5642c0; }
 
 /* 로딩 */
 .loading-row {
@@ -454,6 +464,6 @@ const emitSendMessage = () => {
   .chat-section { padding: 18px; }
   .chat-input-area { height: auto; border-radius: 16px; padding: 10px 14px; }
   .message-bubble { max-width: 90%; }
-  .quick-option-groups { margin-left: 0; }
+  .quick-option-groups { margin-left: 0; max-width: 100%; }
 }
 </style>

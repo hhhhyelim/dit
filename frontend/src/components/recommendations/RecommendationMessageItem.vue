@@ -9,7 +9,23 @@
     <div class="message-content">
       <strong v-if="message.sender === 'bot'" class="message-sender">Diti</strong>
       <div class="message-bubble">
-        <p>{{ message.message }}</p>
+        <template
+          v-for="(block, i) in messageBlocks"
+          :key="i"
+        >
+          <p v-if="block.type === 'text'">{{ block.text }}</p>
+          <ul
+            v-else
+            class="message-bullet-list"
+          >
+            <li
+              v-for="(item, j) in block.items"
+              :key="j"
+            >
+              <strong v-if="item.label">{{ item.label }}</strong>{{ item.rest }}
+            </li>
+          </ul>
+        </template>
       </div>
     </div>
 
@@ -25,6 +41,44 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+})
+
+const splitBulletItem = (line) => {
+  const text = line.slice(2)
+  const colonIndex = text.indexOf(':')
+
+  if (colonIndex === -1) return { label: '', rest: text }
+
+  return {
+    label: text.slice(0, colonIndex + 1),
+    rest: text.slice(colonIndex + 1),
+  }
+}
+
+const messageBlocks = computed(() => {
+  const lines = props.message.message.split('\n')
+  const blocks = []
+  let currentList = null
+
+  lines.forEach((line) => {
+    if (!line.trim()) {
+      currentList = null
+      return
+    }
+
+    if (line.startsWith('• ')) {
+      if (!currentList) {
+        currentList = { type: 'list', items: [] }
+        blocks.push(currentList)
+      }
+      currentList.items.push(splitBulletItem(line))
+    } else {
+      currentList = null
+      blocks.push({ type: 'text', text: line })
+    }
+  })
+
+  return blocks
 })
 </script>
 
@@ -106,9 +160,36 @@ const props = defineProps({
 }
 
 .message-bubble p {
-  margin: 0;
-  font-size: 13px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
   white-space: pre-line;
+}
+
+.message-bullet-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.message-bullet-list li {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.message-bullet-list li:last-child {
+  margin-bottom: 0;
+}
+
+.message-bullet-list li strong {
+  color: #6b55d8;
+  font-weight: 800;
+}
+
+.message-bubble > *:last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 768px) {

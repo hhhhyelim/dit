@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 import HomeView from '../views/HomeView.vue'
 import LoginView from '../views/LoginView.vue'
 import SignupView from '../views/SignupView.vue'
@@ -64,6 +65,17 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+})
+
+router.beforeEach((to) => {
+  if (to.name === 'login' || to.name === 'signup') {
+    const authStore = useAuthStore()
+
+    if (authStore.isLogin) {
+      alert('이미 로그인되어 있어요.')
+      return { name: 'home' }
+    }
+  }
 })
 
 export default router

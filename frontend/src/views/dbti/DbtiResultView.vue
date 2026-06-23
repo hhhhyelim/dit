@@ -12,7 +12,7 @@
       <div v-else-if="currentType">
         <h2 class="text-center fw-black text-dark mb-5">검사 결과</h2>
         
-        <DbtiReportCard :resultData="currentType" @save="handleSaveResult" />
+        <DbtiReportCard :resultData="currentType" />
         
         <DbtiChemistry :matchData="compatibilitiesData" />
         <DbtiRecommendLink />
@@ -80,7 +80,4 @@ onMounted(async () => {
   }
 })
 
-const handleSaveResult = () => {
-  alert('검사 결과가 마이페이지 기록에 성공적으로 저장되었습니다! 💾')
-}
 </script>

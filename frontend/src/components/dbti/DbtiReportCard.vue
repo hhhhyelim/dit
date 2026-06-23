@@ -1,11 +1,11 @@
 <template>
-  <div class="card border-0 shadow-sm p-4 p-md-5 rounded-5 bg-white mb-5 position-relative">
-    
-    <div class="position-absolute top-0 end-0 mt-4 me-4">
-      <button 
-        type="button" 
+  <div ref="cardRef" class="card border-0 shadow-sm p-4 p-md-5 rounded-5 bg-white mb-5 position-relative">
+
+    <div v-if="!isSaving" class="position-absolute top-0 end-0 mt-4 me-4">
+      <button
+        type="button"
         class="btn btn-outline-secondary rounded-pill px-3 py-2 btn-sm d-flex align-items-center gap-2 font-medium"
-        @click="$emit('save')"
+        @click="handleSave"
       >
         <span>💾</span> 저장하기
       </button>
@@ -54,6 +54,8 @@
 </template>
 
 <script setup>
+import { ref, nextTick } from 'vue'
+import html2canvas from 'html2canvas'
 import defaultCharacterImg from '@/assets/images/dbti/DbtiTypeCharacter.png'
 
 const API_BASE_URL = 'http://localhost:8000'
@@ -63,12 +65,36 @@ const resolveImageUrl = (path) => {
   return path.startsWith('http') ? path : `${API_BASE_URL}${path}`
 }
 
-defineProps({
+const props = defineProps({
   resultData: {
     type: Object,
     required: true
   }
 })
 
-defineEmits(['save'])
+const cardRef = ref(null)
+const isSaving = ref(false)
+
+const handleSave = async () => {
+  isSaving.value = true
+  await nextTick()
+
+  try {
+    const canvas = await html2canvas(cardRef.value, {
+      backgroundColor: '#ffffff',
+      scale: 2,
+      useCORS: true
+    })
+
+    const link = document.createElement('a')
+    link.href = canvas.toDataURL('image/png')
+    link.download = `DBTI_${props.resultData.code}.png`
+    link.click()
+  } catch (error) {
+    console.error('카드 이미지 저장 실패:', error)
+    alert('이미지 저장에 실패했어요. 다시 시도해주세요.')
+  } finally {
+    isSaving.value = false
+  }
+}
 </script>

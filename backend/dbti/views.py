@@ -72,7 +72,7 @@ class DbtiQuestionListView(APIView):
 
 # 5-4. DBTI 검사 결과 생성 및 정밀 다수결 합산 로직
 class DbtiResultCreateView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
         answers = request.data.get('answers', [])
@@ -117,14 +117,13 @@ class DbtiResultCreateView(APIView):
 
 # 5-5. DBTI 검사 결과 상세 조회
 class DbtiResultDetailView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, result_id):
         result = get_object_or_404(DbtiTestResult, id=result_id)
 
-        # 회원이 만든 결과는 본인만 조회 가능 (비회원 결과는 링크 공유 특성상 그대로 허용)
-        if result.user_id is not None and result.user_id != getattr(request.user, 'id', None):
-            return Response({"detail": "본인의 검사 결과만 조회할 수 있습니다."}, status=status.HTTP_404_NOT_FOUND)
+        if result.user != request.user:
+            return Response({"detail": "본인의 검사 결과만 조회할 수 있습니다."}, status=status.HTTP_403_FORBIDDEN)
 
         t = result.dbti_type
         

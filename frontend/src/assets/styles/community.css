@@ -12,7 +12,7 @@
 
 .community-container,
 .community-detail-container {
-  max-width: 760px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -28,14 +28,14 @@
 .community-hero h1 {
   margin: 0 0 14px;
   color: #222222;
-  font-size: 34px;
+  font-size: 38px;
   font-weight: 900;
 }
 
 .community-hero p {
   margin: 0;
   color: #666666;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* =========================
@@ -43,7 +43,7 @@
 ========================= */
 
 .community-tabs {
-  max-width: 760px;
+  max-width: 960px;
   margin: 0 auto 24px;
   padding: 12px 18px;
   border-radius: 0;
@@ -57,13 +57,13 @@
 
 .community-tabs button {
   min-width: 112px;
-  height: 42px;
+  height: 44px;
   padding: 0 18px;
   border: 1px solid #eeeef5;
   border-radius: 999px;
   background: #ffffff;
   color: #333333;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
   display: flex;
@@ -93,7 +93,7 @@
 ========================= */
 
 .community-board {
-  padding: 28px 32px 20px;
+  padding: 32px 40px 24px;
   border-radius: 0;
   background: #ffffff;
   box-shadow: 0 16px 34px rgba(34, 38, 75, 0.06);
@@ -110,7 +110,7 @@
 .board-header h2 {
   margin: 0 0 6px;
   color: #111111;
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 900;
   letter-spacing: -0.4px;
 }
@@ -118,18 +118,18 @@
 .board-count {
   margin: 0;
   color: #777777;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .write-btn {
-  height: 40px;
+  height: 42px;
   padding: 0 18px;
   border: none;
   border-radius: 13px;
   background: linear-gradient(135deg, #8d6bff 0%, #6f4dff 100%);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 10px 18px rgba(123, 97, 255, 0.28);
@@ -150,11 +150,11 @@
 }
 
 .post-item {
-  min-height: 66px;
-  padding: 13px 0;
+  min-height: 70px;
+  padding: 14px 0;
   border-bottom: 1px solid #eeeef5;
   display: grid;
-  grid-template-columns: 42px 1fr 54px;
+  grid-template-columns: 42px 1fr 60px;
   gap: 14px;
   align-items: center;
   cursor: pointer;
@@ -197,7 +197,7 @@
 .post-content h3 {
   margin: 0 0 7px;
   color: #111111;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
   line-height: 1.35;
   letter-spacing: -0.2px;
@@ -210,7 +210,7 @@
 }
 
 .post-meta span {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -241,7 +241,7 @@
 
 .post-comment {
   color: #6f6f7a;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   text-align: right;
   white-space: nowrap;
@@ -251,13 +251,13 @@
 .empty-comment {
   padding: 48px 0;
   color: #999999;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   text-align: center;
 }
 
 .more-post-btn {
-  height: 34px;
+  height: 36px;
   min-width: 120px;
   margin: 22px auto 0;
   padding: 0 24px;
@@ -265,7 +265,7 @@
   border-radius: 999px;
   background: #ffffff;
   color: #777777;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
   display: flex;
@@ -282,7 +282,7 @@
 .post-end-message {
   margin: 22px 0 0;
   color: #999999;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   text-align: center;
 }
@@ -292,7 +292,7 @@
 ========================= */
 
 .community-form-card {
-  padding: 36px 42px;
+  padding: 40px 48px;
   border-radius: 26px;
   background: #ffffff;
   box-shadow: 0 16px 34px rgba(34, 38, 75, 0.1);
@@ -308,7 +308,7 @@
   display: block;
   margin-bottom: 12px;
   color: #222222;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -319,12 +319,12 @@
 }
 
 .category-select-list button {
-  height: 44px;
+  height: 46px;
   border: 1px solid #eeeef5;
   border-radius: 10px;
   background: #ffffff;
   color: #555555;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
 }
@@ -345,18 +345,18 @@
   border: 1px solid #eeeef5;
   background: #ffffff;
   color: #222222;
-  font-size: 12px;
+  font-size: 14px;
   outline: none;
   box-sizing: border-box;
 }
 
 .community-form-card input {
-  height: 42px;
+  height: 46px;
   padding: 0 14px;
 }
 
 .community-form-card textarea {
-  min-height: 240px;
+  min-height: 260px;
   padding: 14px;
   resize: none;
 }
@@ -366,7 +366,7 @@
   right: 0;
   bottom: -18px;
   color: #aaaaaa;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .form-actions {
@@ -378,10 +378,10 @@
 
 .community-form-card .cancel-btn,
 .community-form-card .submit-btn {
-  width: 130px;
-  height: 38px;
+  width: 140px;
+  height: 42px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
 }
@@ -409,7 +409,7 @@
 }
 
 .community-detail-card {
-  padding: 42px 46px;
+  padding: 46px 52px;
   border-radius: 26px;
   background: #ffffff;
   box-shadow: 0 16px 34px rgba(34, 38, 75, 0.08);
@@ -419,13 +419,13 @@
 .detail-category {
   display: inline-flex;
   align-items: center;
-  height: 28px;
+  height: 30px;
   margin-bottom: 18px;
   padding: 0 12px;
   border-radius: 999px;
   background: #f0eaff;
   color: #6b55d8;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
 }
 
@@ -438,7 +438,7 @@
 .detail-title-row h1 {
   margin: 0;
   color: #222222;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 900;
   line-height: 1.4;
 }
@@ -449,13 +449,13 @@
 }
 
 .detail-more-btn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border: none;
   border-radius: 999px;
   background: #ffffff;
   color: #7b61ff;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 900;
   line-height: 1;
   cursor: pointer;
@@ -468,9 +468,9 @@
 
 .detail-dropdown {
   position: absolute;
-  top: 38px;
+  top: 40px;
   right: 0;
-  width: 118px;
+  width: 126px;
   padding: 8px;
   border: 1px solid #eeeef5;
   border-radius: 12px;
@@ -481,13 +481,13 @@
 
 .detail-dropdown button {
   width: 100%;
-  height: 34px;
+  height: 36px;
   padding: 0 8px;
   border: none;
   border-radius: 8px;
   background: transparent;
   color: #6b55d8;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   text-align: left;
   cursor: pointer;
@@ -519,12 +519,12 @@
 
 .detail-avatar,
 .comment-avatar {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 15px;
   background: linear-gradient(135deg, #9fc4f9 0%, #cfc3fc 100%);
   color: #ffffff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -551,20 +551,20 @@
   display: block;
   margin-bottom: 4px;
   color: #222222;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
 }
 
 .detail-author p {
   margin: 0;
   color: #999999;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .detail-content {
   min-height: 180px;
   color: #333333;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.9;
   white-space: pre-line;
 }
@@ -574,7 +574,7 @@
 ========================= */
 
 .comment-card {
-  padding: 30px 34px;
+  padding: 34px 40px;
   border-radius: 26px;
   background: #ffffff;
   box-shadow: 0 16px 34px rgba(34, 38, 75, 0.08);
@@ -588,7 +588,7 @@
 .comment-header h2 {
   margin: 0;
   color: #222222;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 900;
 }
 
@@ -622,13 +622,13 @@
 .comment-top strong {
   margin-right: 8px;
   color: #222222;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
 .comment-top span {
   color: #999999;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -636,7 +636,7 @@
   border: none;
   background: transparent;
   color: #ff6b6b;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
   cursor: pointer;
 }
@@ -644,12 +644,12 @@
 .comment-body p {
   margin: 0;
   color: #444444;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
 .comment-form {
-  height: 42px;
+  height: 46px;
   margin-top: 24px;
   padding: 0 6px 0 16px;
   border: 1px solid #eeeef5;
@@ -664,17 +664,17 @@
   border: none;
   outline: none;
   color: #222222;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .comment-form button {
-  width: 70px;
-  height: 30px;
+  width: 76px;
+  height: 32px;
   border: none;
   border-radius: 999px;
   background: #7b61ff;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 900;
   cursor: pointer;
 }
@@ -684,14 +684,14 @@
 ========================= */
 
 .community-loading {
-  max-width: 760px;
+  max-width: 960px;
   min-height: 360px;
   margin: 0 auto;
   border-radius: 28px;
   background: #ffffff;
   box-shadow: 0 16px 30px rgba(34, 38, 75, 0.08);
   color: #777777;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -699,14 +699,14 @@
 }
 
 .community-home-btn {
-  height: 34px;
+  height: 36px;
   margin-bottom: 24px;
   padding: 0 14px;
   border: 1px solid #eeeef5;
   border-radius: 999px;
   background: #ffffff;
   color: #6b55d8;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(34, 38, 75, 0.06);
@@ -720,7 +720,7 @@
   Responsive
 ========================= */
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .community-page,
   .community-detail-page {
     padding: 48px 20px 80px;
@@ -732,9 +732,8 @@
   }
 
   .community-tabs {
-    overflow-x: auto;
-    justify-content: flex-start;
-    flex-wrap: nowrap;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .category-select-list {

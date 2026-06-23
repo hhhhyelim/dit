@@ -18,6 +18,10 @@
         <DbtiRecommendLink />
       </div>
 
+      <div v-else class="text-center py-5">
+        <p class="text-secondary fw-medium">{{ errorMessage }}</p>
+      </div>
+
     </div>
   </div>
 </template>
@@ -30,19 +34,27 @@ import axios from 'axios'
 import DbtiReportCard from '@/components/dbti/DbtiReportCard.vue'
 import DbtiChemistry from '@/components/dbti/DbtiChemistry.vue'
 import DbtiRecommendLink from '@/components/dbti/DbtiRecommendLink.vue'
+import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
+const authStore = useAuthStore()
 const isLoading = ref(true)
 
 const currentType = ref(null)
 const compatibilitiesData = ref(null)
+const errorMessage = ref('결과를 불러오지 못했습니다.')
 
 onMounted(async () => {
   const resultId = route.params.id
   try {
     // 🎯 백엔드 결과 상세조회 API 호출연동
-    const response = await axios.get(`http://localhost:8000/api/v1/dbti/results/${resultId}/`)
-    
+    const response = await axios.get(
+      `http://localhost:8000/api/v1/dbti/results/${resultId}/`,
+      authStore.token
+        ? { headers: { Authorization: `Token ${authStore.token}` } }
+        : {}
+    )
+
     // 명세서 구조 맵핑 분할 저장
     currentType.value = {
       code: response.data.code,
@@ -57,6 +69,12 @@ onMounted(async () => {
     compatibilitiesData.value = response.data.compatibilities
   } catch (error) {
     console.error('결과 리포트 연동 에러:', error)
+
+    if (error.response?.status === 401) {
+      errorMessage.value = '로그인 후 이용할 수 있어요.'
+    } else if (error.response?.status === 403) {
+      errorMessage.value = '본인의 검사 결과만 조회할 수 있어요.'
+    }
   } finally {
     isLoading.value = false
   }

@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import HomeView from '../views/HomeView.vue'
 import LoginView from '../views/LoginView.vue'
@@ -75,6 +75,21 @@ router.beforeEach((to) => {
       alert('이미 로그인되어 있어요.')
       return { name: 'home' }
     }
+  }
+
+  if (to.name === 'dbti-exam' || to.name === 'dbti-result') {
+    const authStore = useAuthStore()
+
+    if (!authStore.isLogin) {
+      alert('로그인 후 이용할 수 있어요.')
+      return { name: 'login' }
+    }
+  }
+})
+
+router.afterEach((to, from) => {
+  if (from !== START_LOCATION) {
+    window.scrollTo(0, 0)
   }
 })
 

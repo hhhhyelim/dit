@@ -67,8 +67,8 @@
           </template>
 
           <template v-else>
-            <div class="dropdown">
-              <button 
+            <div class="dropdown" ref="dropdownRef">
+              <button
                 class="btn d-flex align-items-center gap-2 border-0 dropdown-toggle"
                 type="button"
                 @click="toggleDropdown"
@@ -136,7 +136,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import logoImg from '@/assets/images/common/Logo.png'
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
@@ -173,6 +173,7 @@ watch(
 
 const isDropdownOpen = ref(false)
 const isMobileMenuOpen = ref(false)
+const dropdownRef = ref(null)
 
 const toggleDropdown = () => {
   isDropdownOpen.value = !isDropdownOpen.value
@@ -183,6 +184,20 @@ const handleLogout = () => {
   authStore.logout()
   alert('로그아웃 되었습니다.')
 }
+
+const handleClickOutside = (event) => {
+  if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
+    isDropdownOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <style scoped>

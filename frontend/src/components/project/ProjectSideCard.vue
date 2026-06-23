@@ -4,10 +4,9 @@
       <img :src="dittiIcon" alt="Diti" />
     </div>
 
-    <h3>나에게 맞는 프로젝트를 찾아볼까요?</h3>
-    <p class="side-caption">DBTI와 프로필을 분석해서 추천해드려요</p>
+    <h3>이렇게 시작해보세요</h3>
 
-    <span class="example-label">이렇게 물어보세요</span>
+    <span class="example-label">예시를 눌러서 바로 물어보기</span>
     <div class="example-prompt-list">
       <button
         v-for="prompt in examplePrompts"

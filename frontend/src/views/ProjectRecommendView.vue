@@ -5,7 +5,7 @@
       <section class="project-hero">
         <div class="project-hero-text">
           <span class="project-hero-badge">✨ AI 프로젝트 추천</span>
-          <h1>디티와 프로젝트 찾기</h1>
+          <h1>디티와 <span class="project-hero-accent">프로젝트</span> 찾기</h1>
           <p>Diti가 DBTI와 프로필을 분석해서 나에게 딱 맞는 프로젝트를 추천해드려요</p>
         </div>
         <img :src="dittiIcon" alt="Diti" class="project-hero-character" />
@@ -127,6 +127,7 @@ const selectedProject = ref(null)
 const isDetailModalOpen = ref(false)
 const savedRecommendationIds = ref([])
 const savingRecommendationIds = ref([])
+const savedDbtiResultId = ref(null)
 
 const restoreRecommendationState = () => {
   const savedState = sessionStorage.getItem(RECOMMENDATION_STATE_KEY)
@@ -142,6 +143,7 @@ const restoreRecommendationState = () => {
     lastRecommendationContext.value = parsed.lastRecommendationContext || ''
     recommendationReason.value = parsed.recommendationReason || ''
     savedRecommendationIds.value = parsed.savedRecommendationIds || []
+    savedDbtiResultId.value = parsed.dbtiResultId ?? null
   } catch (error) {
     sessionStorage.removeItem(RECOMMENDATION_STATE_KEY)
   }
@@ -158,6 +160,7 @@ const saveRecommendationState = () => {
       lastRecommendationContext: lastRecommendationContext.value,
       recommendationReason: recommendationReason.value,
       savedRecommendationIds: savedRecommendationIds.value,
+      dbtiResultId: latestDbti.value?.id ?? null,
     })
   )
 }
@@ -265,9 +268,7 @@ const showWelcomeMessage = () => {
   ]
 }
 
-const resetSession = () => {
-  if (!window.confirm('대화를 새로 시작할까요? 지금까지의 채팅 내용이 사라져요.')) return
-
+const clearRecommendationState = () => {
   sessionId.value = null
   messages.value = []
   recommendProjects.value = []
@@ -275,7 +276,12 @@ const resetSession = () => {
   lastRecommendationContext.value = ''
   recommendationReason.value = ''
   sessionStorage.removeItem(RECOMMENDATION_STATE_KEY)
+}
 
+const resetSession = () => {
+  if (!window.confirm('대화를 새로 시작할까요? 지금까지의 채팅 내용이 사라져요.')) return
+
+  clearRecommendationState()
   showWelcomeMessage()
 }
 
@@ -292,7 +298,18 @@ onMounted(async () => {
 watch(
   [() => authStore.mypage, latestDbtiLoaded],
   ([mypage, isLoaded]) => {
-    if (mypage && isLoaded && messages.value.length === 0) {
+    if (!mypage || !isLoaded) return
+
+    const currentDbtiId = latestDbti.value?.id ?? null
+    const dbtiChanged = currentDbtiId !== savedDbtiResultId.value
+
+    if (dbtiChanged && messages.value.length > 0) {
+      clearRecommendationState()
+    }
+
+    savedDbtiResultId.value = currentDbtiId
+
+    if (messages.value.length === 0) {
       showWelcomeMessage()
     }
   },

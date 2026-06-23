@@ -755,10 +755,6 @@
     text-align: left;
   }
 
-  .detail-title-row {
-    flex-direction: column;
-  }
-
   .community-detail-card,
   .comment-card,
   .community-form-card {

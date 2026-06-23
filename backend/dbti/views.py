@@ -66,6 +66,8 @@ class DbtiQuestionListView(APIView):
 
 # 5-4. DBTI 검사 결과 생성 및 정밀 다수결 합산 로직
 class DbtiResultCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
     def post(self, request):
         answers = request.data.get('answers', [])
         if not answers or len(answers) < 9:
@@ -89,9 +91,8 @@ class DbtiResultCreateView(APIView):
         # 🎯 찌꺼기 텍스트를 지우고 정석대로 get_object_or_404 가 작동하도록 수정 완료!
         type_obj = get_object_or_404(DbtiType, type_code=determined_code)
         
-        user_obj = request.user if request.user.is_authenticated else None
         test_result = DbtiTestResult.objects.create(
-            user=user_obj,
+            user=request.user,
             dbti_type=type_obj
         )
 
@@ -110,8 +111,17 @@ class DbtiResultCreateView(APIView):
 
 # 5-5. DBTI 검사 결과 상세 조회
 class DbtiResultDetailView(APIView):
+    permission_classes = [IsAuthenticated]
+
     def get(self, request, result_id):
         result = get_object_or_404(DbtiTestResult, id=result_id)
+
+        if result.user != request.user:
+            return Response(
+                {"detail": "본인의 검사 결과만 조회할 수 있습니다."},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
         t = result.dbti_type
         
         # 하위 궁합 매칭 테이블 분석 루프 래핑

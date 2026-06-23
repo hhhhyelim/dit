@@ -84,8 +84,3 @@ const handleSaveResult = () => {
   alert('검사 결과가 마이페이지 기록에 성공적으로 저장되었습니다! 💾')
 }
 </script>
-
-<style scoped>
-.bg-light-blue { background-color: #f7f9ff; }
-.max-w-5xl { max-width: 1024px; }
-</style>

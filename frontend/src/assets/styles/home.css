@@ -1,0 +1,87 @@
+/* =========================
+  Home Common
+========================= */
+
+.fw-black {
+  font-weight: 900 !important;
+}
+
+.rounded-5 {
+  border-radius: 2rem !important;
+}
+
+.border-light {
+  border-color: #f3efff !important;
+}
+
+.border-light-purple {
+  border-color: #f1eeff !important;
+}
+
+.text-indigo {
+  color: #5c4eff !important;
+}
+
+.bg-indigo {
+  background-color: #5c4eff !important;
+}
+
+.bg-light-purple {
+  background-color: #f3f0ff !important;
+}
+
+.fs-7 {
+  font-size: 0.85rem !important;
+}
+
+/* =========================
+  Banner
+========================= */
+
+.btn-indigo {
+  background-color: #5c4eff !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-indigo:hover {
+  background-color: #493cd9 !important;
+}
+
+.border-indigo-light {
+  border-color: #e5e0ff !important;
+}
+
+.py-2-5 {
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.65rem !important;
+}
+
+.transform-hover {
+  transition: transform 0.15s ease;
+}
+
+.transform-hover:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+  Features
+========================= */
+
+.bg-light-purple-gradient {
+  background: linear-gradient(180deg, #faf9ff 0%, #f3efff 100%);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(92, 78, 255, 0.06) !important;
+}
+
+/* =========================
+  Trends
+========================= */
+
+/* 🎯 애니메이션 지속 속도 조율 (1.2초 동안 가속/감속 효과가 세련되게 먹히도록 cubic-bezier 조정) */
+.transition-width {
+  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}

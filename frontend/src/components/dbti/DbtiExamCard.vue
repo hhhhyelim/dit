@@ -86,24 +86,3 @@ const emitAnswer = (optionId) => {
   emit('select', optionId)
 }
 </script>
-
-<style scoped>
-.main-exam-card { max-width: 860px; border-radius: 2.5rem !important; }
-.exam-title { font-size: 2rem; letter-spacing: -0.03em; }
-.selection-card {
-  border-color: #eef1f8 !important;
-  box-shadow: 0 4px 12px rgba(92, 78, 255, 0.03) !important;
-  border-radius: 1.5rem !important;
-  transition: all 0.25s ease-in-out;
-}
-.selection-card:hover {
-  border-color: #5c4eff !important;
-  background-color: #fcfcff !important;
-  box-shadow: 0 8px 24px rgba(92, 78, 255, 0.08) !important;
-}
-.card-type-title { color: #5c4eff !important; font-size: 1.6rem; }
-.card-type-desc { font-size: 1.1rem; color: #4b5563 !important; }
-.back-btn { transition: color 0.2s; }
-.back-btn:hover { color: #5c4eff !important; }
-.text-indigo { color: #5c4eff !important; }
-</style>

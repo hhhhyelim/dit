@@ -141,16 +141,3 @@ onMounted(async () => {
   }
 })
 </script>
-
-<style scoped>
-.fw-black { font-weight: 900 !important; }
-.rounded-5 { border-radius: 2rem !important; }
-.bg-indigo { background-color: #5c4eff !important; }
-.bg-light-purple { background-color: #f3f0ff !important; }
-.border-light-purple { border-color: #f1eeff !important; }
-
-/* 🎯 애니메이션 지속 속도 조율 (1.2초 동안 가속/감속 효과가 세련되게 먹히도록 cubic-bezier 조정) */
-.transition-width { 
-  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1) !important; 
-}
-</style>

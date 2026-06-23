@@ -2,7 +2,7 @@
   <div class="py-5">
     <div class="text-center mb-5">
       <h3 class="fw-black text-dark mb-2">DBTI 유형 미리보기</h3>
-      <p class="text-muted small">검사 전 8가지 개발 성향 유형을 미리 살펴보세요.</p>
+      <p class="text-secondary fw-medium" style="font-size: 0.95rem;">검사 전 8가지 개발 성향 유형을 미리 살펴보세요.</p>
     </div>
 
     <!-- 로딩 스피너 -->
@@ -23,7 +23,7 @@
             @click="selectedTypeCode = typeItem.code"
           >
             <div class="fs-5 mb-1">{{ typeItem.code }}</div>
-            <div class="small fw-medium">{{ typeItem.name }}</div>
+            <div class="fw-medium" style="font-size: 0.85rem;">{{ typeItem.name }}</div>
           </button>
         </div>
       </div>
@@ -44,28 +44,33 @@
             <!-- 🎯 시안에 맞게 네임, 코드, 설명 키 매핑 재정립 -->
             <span class="text-indigo fw-bold small">{{ activeType.name }}</span>
             <h2 class="fw-black text-dark my-1">{{ activeType.code }}</h2>
-            <p class="text-secondary fw-medium mb-4">{{ activeType.short_description }}</p>
+            <p class="text-dark-emphasis fw-medium mb-4">{{ activeType.short_description }}</p>
             
             <hr class="my-4 text-light-gray" />
 
             <!-- 🔷 강점 리스트 -->
             <div v-if="activeType.strengths && activeType.strengths.length > 0" class="mb-4">
-              <h6 class="fw-bold text-dark mb-3">✦ 강점</h6>
+              <h6 class="fw-bold text-indigo mb-3 d-flex align-items-center gap-2">
+                <img :src="dbti1Img" alt="" style="width: 22px; height: 22px; object-fit: contain;" /> 강점
+              </h6>
               <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-                <li v-for="(strength, idx) in activeType.strengths" :key="idx" class="text-secondary small d-flex gap-2">
-                  <span>•</span> {{ strength }}
+                <li v-for="(strength, idx) in activeType.strengths" :key="idx" class="text-dark fw-medium d-flex gap-2" style="font-size: 0.95rem; line-height: 1.6;">
+                  <span class="text-indigo fw-bold">•</span> {{ strength }}
                 </li>
               </ul>
             </div>
 
             <!-- 💡 추천 프로젝트 태그 (recommended_keywords) -->
             <div v-if="activeType.recommended_keywords && activeType.recommended_keywords.length > 0">
-              <h6 class="fw-bold text-dark mb-3">💡 추천 프로젝트</h6>
+              <h6 class="fw-bold text-indigo mb-3 d-flex align-items-center gap-2">
+                <img :src="dbti2Img" alt="" style="width: 22px; height: 22px; object-fit: contain;" /> 추천 프로젝트
+              </h6>
               <div class="d-flex flex-wrap gap-2">
-                <span 
-                  v-for="(project, idx) in activeType.recommended_keywords" 
+                <span
+                  v-for="(project, idx) in activeType.recommended_keywords"
                   :key="idx"
-                  class="badge bg-indigo-light text-indigo rounded-pill px-3 py-2 border border-indigo-subtle"
+                  class="badge badge-indigo-solid fw-bold rounded-pill px-3 py-2"
+                  style="font-size: 0.85rem;"
                 >
                   # {{ project }}
                 </span>
@@ -83,6 +88,8 @@ import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
 
 import defaultCharacterImg from '@/assets/images/dbti/DbtiTypeCharacter.png'
+import dbti1Img from '@/assets/images/dbti/dbti1.png'
+import dbti2Img from '@/assets/images/dbti/dbti2.png'
 
 const API_BASE_URL = 'http://localhost:8000'
 
@@ -114,25 +121,3 @@ const activeType = computed(() => {
   return dbtiTypes.value.find(t => t.code === selectedTypeCode.value)
 })
 </script>
-
-<style scoped>
-.type-tab-btn {
-  transition: all 0.2s ease-in-out;
-}
-.active-tab {
-  background-color: #f0f3ff !important;
-  border-color: #5c4eff !important;
-  color: #5c4eff !important;
-}
-.inactive-tab {
-  background-color: #ffffff;
-  border-color: #eef1f8;
-  color: #6c757d;
-}
-.inactive-tab:hover {
-  background-color: #f8f9fa;
-  border-color: #ced4da;
-}
-.text-indigo { color: #5c4eff !important; }
-.bg-indigo-light { background-color: #e0e7ff !important; }
-</style>

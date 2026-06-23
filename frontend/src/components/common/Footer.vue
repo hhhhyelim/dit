@@ -32,10 +32,6 @@
   text-decoration: underline !important;
 }
 
-.font-inter {
-  font-family: 'Inter', sans-serif;
-}
-
 .fw-black {
   font-weight: 900 !important;
 }

@@ -1,0 +1,208 @@
+/* =========================
+  DBTI Common
+========================= */
+
+.text-indigo {
+  color: #5c4eff !important;
+}
+
+.bg-light-blue {
+  background-color: #f7f9ff;
+}
+
+.max-w-4xl {
+  max-width: 860px;
+}
+
+.max-w-5xl {
+  max-width: 1024px;
+}
+
+/* =========================
+  Main View
+========================= */
+
+.max-w-7xl {
+  max-width: 1280px;
+}
+
+/* =========================
+  Banner
+========================= */
+
+.btn-indigo {
+  background-color: #5c4eff !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-indigo:hover {
+  background-color: #493cd9 !important;
+  transform: translateY(-2px);
+}
+
+.border-indigo {
+  border-color: #5c4eff !important;
+}
+
+/* =========================
+  Features
+========================= */
+
+.custom-card {
+  background-color: #ffffff;
+  transition: transform 0.2s;
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+}
+
+.icon-wrapper {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================
+  Type Preview
+========================= */
+
+.type-tab-btn {
+  transition: all 0.2s ease-in-out;
+}
+
+.active-tab {
+  background-color: #f0f3ff !important;
+  border-color: #5c4eff !important;
+  color: #5c4eff !important;
+}
+
+.inactive-tab {
+  background-color: #ffffff;
+  border-color: #eef1f8;
+  color: #495057;
+}
+
+.inactive-tab:hover {
+  background-color: #f8f9fa;
+  border-color: #ced4da;
+}
+
+.badge-indigo-solid {
+  background: linear-gradient(135deg, #8d6bff 0%, #6f4dff 100%);
+  color: #ffffff !important;
+}
+
+/* =========================
+  Exam
+========================= */
+
+.max-w-xl {
+  max-width: 860px;
+}
+
+.bg-indigo {
+  background-color: #5c4eff !important;
+  transition: width 0.3s ease-in-out;
+}
+
+.main-exam-card {
+  max-width: 860px;
+  border-radius: 2.5rem !important;
+}
+
+.exam-title {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.selection-card {
+  border-color: #eef1f8 !important;
+  box-shadow: 0 4px 12px rgba(92, 78, 255, 0.03) !important;
+  border-radius: 1.5rem !important;
+  transition: all 0.25s ease-in-out;
+}
+
+.selection-card:hover {
+  border-color: #5c4eff !important;
+  background-color: #fcfcff !important;
+  box-shadow: 0 8px 24px rgba(92, 78, 255, 0.08) !important;
+}
+
+.card-type-title {
+  color: #5c4eff !important;
+  font-size: 1.6rem;
+}
+
+.card-type-desc {
+  font-size: 1.1rem;
+  color: #4b5563 !important;
+}
+
+.back-btn {
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: #5c4eff !important;
+}
+
+/* =========================
+  Result / Report Card
+========================= */
+
+.bg-indigo-light {
+  background-color: #e0e7ff !important;
+}
+
+.result-avatar-img {
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================
+  Chemistry
+========================= */
+
+.custom-chem-card {
+  border-left: 5px solid #5c4eff !important;
+  transition: transform 0.2s;
+}
+
+.custom-chem-card:nth-child(2) {
+  border-left: 5px solid #ef4444 !important;
+}
+
+.custom-chem-card:hover {
+  transform: translateX(4px);
+}
+
+/* =========================
+  Recommend Link
+========================= */
+
+.link-banner {
+  border: 1px solid #eef1f8 !important;
+}
+
+.action-box {
+  background: linear-gradient(135deg, #c7c2ff 0%, #a299ff 100%);
+  transition: all 0.2s ease-in-out;
+}
+
+.action-box:hover {
+  transform: scale(1.03);
+  background: linear-gradient(135deg, #b8b2ff 0%, #8e83ff 100%);
+  box-shadow: 0 10px 25px rgba(92, 78, 255, 0.2) !important;
+}

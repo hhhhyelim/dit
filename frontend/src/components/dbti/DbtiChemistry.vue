@@ -10,7 +10,7 @@
             <span class="text-muted small fw-medium">{{ matchData.GOOD.name }}</span>
             <h4 class="fw-black text-dark mb-1">{{ matchData.GOOD.code }}</h4>
           </div>
-          <span class="fs-2">👍</span>
+          <img :src="goodIcon" alt="좋은 궁합" class="chem-icon" />
         </div>
         <p class="text-secondary small fw-medium mb-0 lh-base mt-2">
           {{ matchData.GOOD.description }}
@@ -23,7 +23,7 @@
             <span class="text-muted small fw-medium">{{ matchData.BAD.name }}</span>
             <h4 class="fw-black text-dark mb-1">{{ matchData.BAD.code }}</h4>
           </div>
-          <span class="fs-2">👎</span>
+          <img :src="badIcon" alt="나쁜 궁합" class="chem-icon" />
         </div>
         <p class="text-secondary small fw-medium mb-0 lh-base mt-2">
           {{ matchData.BAD.description }}
@@ -35,6 +35,9 @@
 </template>
 
 <script setup>
+import goodIcon from '@/assets/images/dbti/GoodIcon.png'
+import badIcon from '@/assets/images/dbti/BadIcon.png'
+
 defineProps({
   matchData: {
     type: Object,

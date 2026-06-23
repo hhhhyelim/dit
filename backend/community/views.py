@@ -1,6 +1,6 @@
 from django.core.paginator import Paginator
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from rest_framework import status
 
@@ -17,6 +17,7 @@ from .serializers import (
 
 
 @api_view(['GET'])
+@permission_classes([AllowAny])
 def category_list(request):
     categories = CommunityCategory.objects.all()
     serializer = CommunityCategorySerializer(categories, many=True)

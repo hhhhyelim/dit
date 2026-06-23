@@ -196,8 +196,8 @@ const handleLogout = () => {
   max-width: 1320px;
   height: 100%;
   margin: 0 auto;
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 .navbar-brand {

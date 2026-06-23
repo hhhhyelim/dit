@@ -1,7 +1,7 @@
 <template>
   <div class="text-center py-5">
     <h1 class="fw-black text-dark mb-2">나의 개발 성향을 알아봐요</h1>
-    <p class="text-muted font-medium mb-4">내 개발 성향을 알고 나면 잘 맞는 프로젝트 주제를 만날 수 있어요.</p>
+    <p class="text-secondary fw-medium mb-4" style="font-size: 0.95rem;">내 개발 성향을 알고 나면 잘 맞는 프로젝트 주제를 만날 수 있어요.</p>
     
     <div class="my-4">
       <img 
@@ -13,8 +13,9 @@
     </div>
 
     <!-- 🎯 RouterLink 대신 일반 버튼으로 변경하고 클릭 이벤트를 바인딩합니다 -->
-    <button 
-      class="btn btn-indigo rounded-pill px-5 py-2 fw-bold fs-5 shadow-sm mt-3"
+    <button
+      class="btn btn-indigo rounded-pill px-5 py-3 fw-bold shadow mt-3"
+      style="font-size: 1.25rem; min-width: 340px;"
       @click="startTest"
     >
       테스트 시작하기
@@ -42,19 +43,3 @@ const startTest = () => {
   }
 }
 </script>
-
-<style scoped>
-.btn-indigo {
-  background-color: #5c4eff !important;
-  color: #ffffff !important;
-  letter-spacing: -0.02em;
-  transition: all 0.2s ease-in-out;
-}
-.btn-indigo:hover {
-  background-color: #493cd9 !important;
-  transform: translateY(-2px);
-}
-.border-indigo {
-  border-color: #5c4eff !important;
-}
-</style>

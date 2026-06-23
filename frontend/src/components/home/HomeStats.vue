@@ -1,6 +1,6 @@
 <template>
   <div class="px-4 mt-5 pt-5 border-top border-light-purple">
-    <h2 class="fw-black text-dark mb-5 text-start font-inter d-flex align-items-center gap-2" style="font-size: 2.25rem;">
+    <h2 class="fw-black text-dark mb-5 text-start font-inter d-flex align-items-center gap-2" style="font-size: 1.75rem; -webkit-text-stroke: 0.8px currentColor;">
       <img 
         :src="logoImg" 
         alt="Dit 로고" 
@@ -11,7 +11,9 @@
     
     <div class="row g-4 text-start justify-content-between px-2">
       <div class="col-md-4 d-flex align-items-center gap-3" v-for="(stat, idx) in stats" :key="idx">
-        <div class="fs-1 flex-shrink-0" style="width: 48px; text-align: center;">{{ stat.icon }}</div>
+        <div class="flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 56px;">
+          <img :src="stat.icon" :alt="stat.label" style="width: 52px; height: 52px; object-fit: contain;" />
+        </div>
         <div>
           <h4 class="fw-bold text-indigo mb-1 font-inter" style="font-size: 1.75rem; tracking: -0.5px;">
             {{ stat.value }}
@@ -28,17 +30,13 @@
 <script setup>
 // 공통 로고 이미지 파일 import
 import logoImg from '@/assets/images/common/Logo.png'
+import home4Img from '@/assets/images/home/home4.png'
+import home5Img from '@/assets/images/home/home5.png'
+import home6Img from '@/assets/images/home/home6.png'
 
 const stats = [
-  { icon: '🤖', value: '12,345+', label: '검사 참여자' },
-  { icon: '📂', value: '8,765+', label: '추천된 프로젝트' },
-  { icon: '📝', value: '4.8/5', label: '사용자 만족도' }
+  { icon: home4Img, value: '12,345+', label: '검사 참여자' },
+  { icon: home5Img, value: '8,765+', label: '추천된 프로젝트' },
+  { icon: home6Img, value: '4.8/5', label: '사용자 만족도' }
 ]
 </script>
-
-<style scoped>
-.text-indigo { color: #5c4eff !important; }
-.border-light-purple { border-color: #f1eeff !important; }
-.font-inter { font-family: 'Inter', sans-serif; }
-.fw-black { font-weight: 900 !important; }
-</style>

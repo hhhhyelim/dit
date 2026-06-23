@@ -30,20 +30,3 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 </script>
-
-<style scoped>
-.text-indigo { color: #5c4eff !important; }
-.max-w-4xl { max-width: 860px; }
-.link-banner {
-  border: 1px solid #eef1f8 !important;
-}
-.action-box {
-  background: linear-gradient(135deg, #c7c2ff 0%, #a299ff 100%);
-  transition: all 0.2s ease-in-out;
-}
-.action-box:hover {
-  transform: scale(1.03);
-  background: linear-gradient(135deg, #b8b2ff 0%, #8e83ff 100%);
-  box-shadow: 0 10px 25px rgba(92, 78, 255, 0.2) !important;
-}
-</style>

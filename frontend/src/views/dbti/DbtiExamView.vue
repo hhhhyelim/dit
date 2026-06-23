@@ -90,8 +90,3 @@ const handleGoBack = () => {
   }
 }
 </script>
-
-<style scoped>
-.bg-light-blue { background-color: #f7f9ff; }
-.max-w-5xl { max-width: 1024px; }
-</style>

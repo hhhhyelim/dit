@@ -42,10 +42,3 @@ defineProps({
   }
 })
 </script>
-
-<style scoped>
-.custom-chem-card { border-left: 5px solid #5c4eff !important; transition: transform 0.2s; }
-.custom-chem-card:nth-child(2) { border-left: 5px solid #ef4444 !important; }
-.custom-chem-card:hover { transform: translateX(4px); }
-.max-w-4xl { max-width: 860px; }
-</style>

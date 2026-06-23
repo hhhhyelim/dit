@@ -72,13 +72,3 @@ defineProps({
 
 defineEmits(['save'])
 </script>
-
-<style scoped>
-.text-indigo { color: #5c4eff !important; }
-.bg-indigo-light { background-color: #e0e7ff !important; }
-.result-avatar-img {
-  max-width: 200px;
-  height: auto;
-  object-fit: contain;
-}
-</style>

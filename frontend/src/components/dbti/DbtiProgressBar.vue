@@ -33,13 +33,3 @@ const progressPercent = computed(() => {
   return Math.round((props.current / props.total) * 100)
 })
 </script>
-
-<style scoped>
-.bg-indigo {
-  background-color: #5c4eff !important;
-  transition: width 0.3s ease-in-out;
-}
-.max-w-xl {
-  max-width: 860px;
-}
-</style>

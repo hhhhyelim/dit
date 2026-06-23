@@ -16,6 +16,9 @@
             type="email"
             placeholder="이메일을 입력하세요"
         >
+        <p v-if="emailMessage" class="field-message error">
+          {{ emailMessage }}
+        </p>
       </div>
 
       <div class="form-group">
@@ -26,6 +29,9 @@
           type="password"
           placeholder="비밀번호를 입력하세요"
         >
+        <p v-if="passwordMessage" class="field-message error">
+          {{ passwordMessage }}
+        </p>
       </div>
 
       <div class="login-options">
@@ -46,6 +52,10 @@
         </button>
       </div>
 
+      <p v-if="loginError" class="field-message error">
+        {{ loginError }}
+      </p>
+
       <button type="submit" class="submit-btn">
         로그인
       </button>
@@ -59,7 +69,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
@@ -69,16 +79,41 @@ const email = ref('')
 const password = ref('')
 const keepLogin = ref(true)
 
-const onLogin = function () {
+const emailMessage = ref('')
+const passwordMessage = ref('')
+const loginError = ref('')
+
+watch(email, () => {
+  emailMessage.value = ''
+  loginError.value = ''
+})
+
+watch(password, () => {
+  passwordMessage.value = ''
+  loginError.value = ''
+})
+
+const onLogin = async function () {
+  if (!email.value) {
+    emailMessage.value = '이메일을 입력해주세요.'
+  }
+
+  if (!password.value) {
+    passwordMessage.value = '비밀번호를 입력해주세요.'
+  }
+
   if (!email.value || !password.value) {
-    alert('이메일과 비밀번호를 입력해주세요.')
     return
   }
 
-  authStore.login({
+  const result = await authStore.login({
     email: email.value,
     password: password.value,
   })
+
+  if (!result.success) {
+    loginError.value = result.message
+  }
 }
 
 const onFindPassword = function () {

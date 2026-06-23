@@ -43,8 +43,24 @@ export const useAuthStore = defineStore('auth', () => {
       })
   }
 
+  const checkEmail = function (email) {
+    return axios({
+      method: 'get',
+      url: `${ACCOUNT_API_URL}/check-email/`,
+      params: { email },
+    }).then((res) => res.data)
+  }
+
+  const checkNickname = function (nickname) {
+    return axios({
+      method: 'get',
+      url: `${ACCOUNT_API_URL}/check-nickname/`,
+      params: { nickname },
+    }).then((res) => res.data)
+  }
+
   const login = function (loginData) {
-    axios({
+    return axios({
       method: 'post',
       url: `${ACCOUNT_API_URL}/login/`,
       data: loginData,
@@ -56,9 +72,14 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.setItem('token', res.data.token)
 
         router.push('/')
+
+        return { success: true }
       })
-      .catch(() => {
-        alert('로그인에 실패했습니다.')
+      .catch((err) => {
+        return {
+          success: false,
+          message: err.response?.data?.message || '이메일 또는 비밀번호가 올바르지 않습니다.',
+        }
       })
   }
 
@@ -158,6 +179,8 @@ export const useAuthStore = defineStore('auth', () => {
     mypage,
     isLogin,
     signup,
+    checkEmail,
+    checkNickname,
     login,
     logout,
     getUserInfo,

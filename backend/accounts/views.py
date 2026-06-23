@@ -34,6 +34,42 @@ def signup(request):
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def check_email(request):
+    email = request.query_params.get('email', '').strip()
+
+    if not email:
+        return Response({
+            'message': '이메일을 입력해주세요.'
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+    is_taken = User.objects.filter(email=email).exists()
+
+    return Response({
+        'available': not is_taken,
+        'message': '이미 사용 중인 이메일입니다.' if is_taken else '사용 가능한 이메일입니다.'
+    }, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def check_nickname(request):
+    nickname = request.query_params.get('nickname', '').strip()
+
+    if not nickname:
+        return Response({
+            'message': '닉네임을 입력해주세요.'
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+    is_taken = User.objects.filter(nickname=nickname).exists()
+
+    return Response({
+        'available': not is_taken,
+        'message': '이미 사용 중인 닉네임입니다.' if is_taken else '사용 가능한 닉네임입니다.'
+    }, status=status.HTTP_200_OK)
+
+
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def login(request):

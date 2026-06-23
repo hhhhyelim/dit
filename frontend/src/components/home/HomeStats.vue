@@ -28,15 +28,28 @@
 </template>
 
 <script setup>
+import { onMounted, reactive } from 'vue'
+import axios from 'axios'
+
 // 공통 로고 이미지 파일 import
 import logoImg from '@/assets/images/common/Logo.png'
 import home4Img from '@/assets/images/home/home4.png'
 import home5Img from '@/assets/images/home/home5.png'
 import home6Img from '@/assets/images/home/home6.png'
 
-const stats = [
-  { icon: home4Img, value: '12,345+', label: '검사 참여자' },
-  { icon: home5Img, value: '8,765+', label: '추천된 프로젝트' },
+const stats = reactive([
+  { icon: home4Img, value: '0+', label: '검사 참여자' },
+  { icon: home5Img, value: '0+', label: '추천된 프로젝트' },
   { icon: home6Img, value: '4.8/5', label: '사용자 만족도' }
-]
+])
+
+onMounted(async () => {
+  try {
+    const response = await axios.get('http://localhost:8000/api/v1/home/stats/')
+    stats[0].value = `${response.data.test_count.toLocaleString()}+`
+    stats[1].value = `${response.data.recommended_project_count.toLocaleString()}+`
+  } catch (error) {
+    console.error('홈 통계 조회 실패:', error)
+  }
+})
 </script>

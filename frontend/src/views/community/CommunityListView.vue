@@ -28,12 +28,27 @@
           </button>
         </div>
 
+        <div
+          v-if="communityStore.postsError"
+          class="empty-post"
+        >
+          게시글을 불러오지 못했어요.
+          <button
+            type="button"
+            class="more-post-btn"
+            @click="retryGetPosts"
+          >
+            재시도
+          </button>
+        </div>
+
         <CommunityPostList
+          v-else
           :posts="communityStore.posts"
         />
 
         <button
-          v-if="communityStore.hasNext"
+          v-if="!communityStore.postsError && communityStore.hasNext"
           type="button"
           class="more-post-btn"
           @click="loadMorePosts"
@@ -42,7 +57,7 @@
         </button>
 
         <p
-          v-else-if="communityStore.posts.length > 0"
+          v-else-if="!communityStore.postsError && communityStore.posts.length > 0"
           class="post-end-message"
         >
           모든 게시글을 불러왔어요.
@@ -80,6 +95,10 @@ const changeCategory = function (categorySlug) {
 
 const loadMorePosts = function () {
   communityStore.getMorePosts(selectedCategory.value)
+}
+
+const retryGetPosts = function () {
+  communityStore.getPosts(selectedCategory.value, 1, false)
 }
 
 const goCreate = function () {

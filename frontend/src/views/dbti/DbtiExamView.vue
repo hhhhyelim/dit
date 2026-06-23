@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 
@@ -36,11 +36,25 @@ const router = useRouter()
 const authStore = useAuthStore()
 const questions = ref([])
 const currentIndex = ref(0)
-const answers = ref([]) 
+const answers = ref([])
 const isLoading = ref(true)
 
 const currentQuestion = computed(() => {
   return questions.value[currentIndex.value] || {}
+})
+
+// 🎯 새로고침/창 닫기 시 진행 중인 검사가 초기화될 수 있음을 브라우저 기본 확인창으로 안내
+const handleBeforeUnload = (event) => {
+  event.preventDefault()
+  event.returnValue = ''
+}
+
+onMounted(() => {
+  window.addEventListener('beforeunload', handleBeforeUnload)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('beforeunload', handleBeforeUnload)
 })
 
 onMounted(async () => {

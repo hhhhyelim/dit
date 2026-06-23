@@ -9,6 +9,7 @@ export const useCommunityStore = defineStore('community', () => {
   const categories = ref([])
   const posts = ref([])
   const postDetail = ref(null)
+  const postsError = ref(false)
 
   const currentPage = ref(1)
   const totalPages = ref(1)
@@ -29,6 +30,8 @@ export const useCommunityStore = defineStore('community', () => {
   }
 
   const getPosts = function (category = 'all', page = 1, isMore = false) {
+    postsError.value = false
+
     return axios({
       method: 'get',
       url: `${API_URL}/posts/`,
@@ -52,6 +55,7 @@ export const useCommunityStore = defineStore('community', () => {
       })
       .catch((err) => {
         console.log(err)
+        postsError.value = true
       })
   }
 
@@ -181,6 +185,7 @@ export const useCommunityStore = defineStore('community', () => {
     categories,
     posts,
     postDetail,
+    postsError,
     currentPage,
     totalPages,
     hasNext,

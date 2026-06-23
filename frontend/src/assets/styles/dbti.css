@@ -188,6 +188,12 @@
   transform: translateX(4px);
 }
 
+.chem-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
 /* =========================
   Recommend Link
 ========================= */

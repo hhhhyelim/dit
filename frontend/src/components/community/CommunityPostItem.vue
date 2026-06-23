@@ -28,7 +28,8 @@
     </div>
 
     <div class="post-comment">
-      💬 {{ post.comment_count }}
+      <span class="post-date">{{ formatRelativeTime(post.created_at) }}</span>
+      <span class="post-comment-count">💬 {{ post.comment_count }}</span>
     </div>
   </article>
 </template>
@@ -63,5 +64,18 @@ const getCategoryIcon = function (slug) {
   }
 
   return icons[slug] || '💬'
+}
+
+const formatRelativeTime = function (dateString) {
+  if (!dateString) return ''
+
+  const diffSeconds = Math.floor((Date.now() - new Date(dateString).getTime()) / 1000)
+
+  if (diffSeconds < 60) return '방금 전'
+  if (diffSeconds < 3600) return `${Math.floor(diffSeconds / 60)}분 전`
+  if (diffSeconds < 86400) return `${Math.floor(diffSeconds / 3600)}시간 전`
+  if (diffSeconds < 2592000) return `${Math.floor(diffSeconds / 86400)}일 전`
+
+  return new Date(dateString).toISOString().slice(0, 10)
 }
 </script>

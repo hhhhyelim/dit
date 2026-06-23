@@ -84,8 +84,11 @@
                 >
                   <img
                     v-if="selectedProfileImage"
+                    :key="selectedProfileImage"
                     :src="selectedProfileImage"
                     alt="프로필 이미지"
+                    :class="{ loaded: isProfileImageLoaded }"
+                    @load="isProfileImageLoaded = true"
                   >
 
                   <span v-else>
@@ -140,6 +143,8 @@ import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import logoImg from '@/assets/images/common/Logo.png'
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
+import profile3Img from '@/assets/images/profile/profile3.png'
+import profile4Img from '@/assets/images/profile/profile4.png'
 import { useAuthStore } from '@/stores/auth'
 import { RouterLink } from 'vue-router'
 
@@ -149,7 +154,11 @@ const authStore = useAuthStore()
 const profileImages = {
   profile1: profile1Img,
   profile2: profile2Img,
+  profile3: profile3Img,
+  profile4: profile4Img,
 }
+
+const isProfileImageLoaded = ref(false)
 
 const selectedProfileImage = computed(() => {
   const imageKey =
@@ -160,6 +169,14 @@ const selectedProfileImage = computed(() => {
 
   return profileImages[imageKey] || ''
 })
+
+watch(
+  selectedProfileImage,
+  () => {
+    isProfileImageLoaded.value = false
+  },
+  { immediate: true }
+)
 
 watch(
   () => authStore.isLogin,
@@ -258,6 +275,11 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  opacity: 0;
+}
+
+.navbar-profile-avatar img.loaded {
+  opacity: 1;
 }
 
 .navbar-profile-avatar span {

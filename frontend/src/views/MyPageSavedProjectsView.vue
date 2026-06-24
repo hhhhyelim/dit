@@ -22,44 +22,61 @@
               :key="item.id"
               class="saved-project-item"
             >
-              <div>
+              <div class="saved-project-content">
                 <span class="saved-project-category">
                   {{ item.project.category || '프로젝트' }}
                 </span>
-                <h3>{{ item.project.title }}</h3>
-                <p>{{ item.project.description || item.project.summary }}</p>
-              </div>
 
-              <div class="saved-project-meta">
-                <span>{{ item.project.difficulty || '난이도 미정' }}</span>
-                <span>{{ item.project.expected_period || '기간 미정' }}</span>
-              </div>
+                <div class="saved-project-title-row">
+                  <h3>{{ item.project.title }}</h3>
 
-              <div class="saved-project-skills">
-                <span
-                  v-for="skill in item.project.skills"
-                  :key="skill"
-                >
-                  {{ skill }}
-                </span>
-              </div>
+                  <div class="saved-project-actions">
+                    <button
+                      type="button"
+                      class="saved-project-outline-btn"
+                      @click="openProjectDetail(item.project)"
+                    >
+                      자세히 보기
+                    </button>
 
-              <div class="saved-project-actions">
-                <button
-                  type="button"
-                  class="saved-project-outline-btn"
-                  @click="openProjectDetail(item.project)"
-                >
-                  자세히 보기
-                </button>
+                    <button
+                      type="button"
+                      class="saved-project-remove-btn"
+                      @click="removeSavedProject(item.id)"
+                    >
+                      찜 취소
+                    </button>
+                  </div>
+                </div>
 
-                <button
-                  type="button"
-                  class="saved-project-remove-btn"
-                  @click="removeSavedProject(item.id)"
-                >
-                  찜 취소
-                </button>
+                <div class="saved-project-body">
+                  <div class="saved-project-description-box">
+                    <p>{{ item.project.description || item.project.summary }}</p>
+                  </div>
+
+                  <div class="saved-project-meta-list">
+                    <div class="saved-project-meta-row">
+                      <span class="meta-label">난이도</span>
+                      <span class="meta-value">{{ item.project.difficulty || '미정' }}</span>
+                    </div>
+                    <div class="saved-project-meta-row">
+                      <span class="meta-label">예상 기간</span>
+                      <span class="meta-value">{{ item.project.expected_period || '미정' }}</span>
+                    </div>
+                    <div class="saved-project-meta-row">
+                      <span class="meta-label">사용 기술</span>
+                      <span class="meta-value meta-skill-tags">
+                        <span
+                          v-for="skill in item.project.skills"
+                          :key="skill"
+                          class="meta-skill-tag"
+                        >
+                          {{ skill }}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </article>
           </div>

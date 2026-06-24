@@ -10,6 +10,8 @@ from .serializers import (
     UserSerializer,
     MyPageSerializer,
     MyPageUpdateSerializer,
+    PasswordChangeSerializer,
+    AccountDeleteSerializer,
 )
 
 
@@ -146,6 +148,44 @@ def mypage(request):
         return Response({
             'message': '프로필 정보가 수정되었습니다.',
             'user': response_serializer.data
+        }, status=status.HTTP_200_OK)
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def change_password(request):
+    serializer = PasswordChangeSerializer(
+        data=request.data,
+        context={'request': request}
+    )
+
+    if serializer.is_valid():
+        request.user.set_password(serializer.validated_data['new_password'])
+        request.user.save()
+
+        return Response({
+            'message': '비밀번호가 변경되었습니다.'
+        }, status=status.HTTP_200_OK)
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
+def delete_account(request):
+    serializer = AccountDeleteSerializer(
+        data=request.data,
+        context={'request': request}
+    )
+
+    if serializer.is_valid():
+        user = request.user
+        user.delete()
+
+        return Response({
+            'message': '계정이 삭제되었습니다.'
         }, status=status.HTTP_200_OK)
 
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

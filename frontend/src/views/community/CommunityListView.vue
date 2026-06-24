@@ -13,10 +13,23 @@
       />
 
       <section class="community-board">
+        <div class="community-search">
+          <img :src="searchIcon" alt="" class="search-icon" />
+          <input
+            v-model="searchQuery"
+            type="text"
+            placeholder="제목, 내용, 작성자로 검색해보세요"
+            @input="handleSearchInput"
+          />
+        </div>
+
         <div class="board-header">
-          <div>
+          <div class="board-header-info">
             <h2>최신글</h2>
-            <p class="board-count">전체 {{ communityStore.postCount }}개</p>
+            <span class="board-count">
+              <template v-if="searchQuery">검색 결과 {{ communityStore.postCount }}개</template>
+              <template v-else>전체 {{ communityStore.postCount }}개</template>
+            </span>
           </div>
 
           <button
@@ -24,6 +37,7 @@
             class="write-btn"
             @click="goCreate"
           >
+            <img :src="writeIcon" alt="" class="write-btn-icon" />
             글쓰기
           </button>
         </div>
@@ -40,6 +54,14 @@
           >
             재시도
           </button>
+        </div>
+
+        <div
+          v-else-if="searchQuery && communityStore.posts.length === 0"
+          class="empty-post"
+        >
+          <img :src="noSearchIcon" alt="" class="empty-post-icon" />
+          '{{ searchQuery }}'에 대한 검색 결과가 없어요.
         </div>
 
         <CommunityPostList
@@ -68,7 +90,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCommunityStore } from '@/stores/community'
 import { useAuthStore } from '@/stores/auth'
@@ -77,28 +99,47 @@ import CommunityHero from '@/components/community/CommunityHero.vue'
 import CommunityCategoryTabs from '@/components/community/CommunityCategoryTabs.vue'
 import CommunityPostList from '@/components/community/CommunityPostList.vue'
 
+import writeIcon from '@/assets/images/community/community1.png'
+import searchIcon from '@/assets/images/community/search.png'
+import noSearchIcon from '@/assets/images/community/noSearch.png'
+
 const router = useRouter()
 const communityStore = useCommunityStore()
 const authStore = useAuthStore()
 
 const selectedCategory = ref('all')
+const searchQuery = ref('')
+
+let searchDebounceTimer = null
 
 onMounted(() => {
   communityStore.getCategories()
   communityStore.getPosts(selectedCategory.value, 1, false)
 })
 
+onUnmounted(() => {
+  clearTimeout(searchDebounceTimer)
+})
+
 const changeCategory = function (categorySlug) {
   selectedCategory.value = categorySlug
-  communityStore.getPosts(categorySlug, 1, false)
+  communityStore.getPosts(categorySlug, 1, false, searchQuery.value.trim())
 }
 
 const loadMorePosts = function () {
-  communityStore.getMorePosts(selectedCategory.value)
+  communityStore.getMorePosts(selectedCategory.value, searchQuery.value.trim())
 }
 
 const retryGetPosts = function () {
-  communityStore.getPosts(selectedCategory.value, 1, false)
+  communityStore.getPosts(selectedCategory.value, 1, false, searchQuery.value.trim())
+}
+
+const handleSearchInput = function () {
+  clearTimeout(searchDebounceTimer)
+
+  searchDebounceTimer = setTimeout(() => {
+    communityStore.getPosts(selectedCategory.value, 1, false, searchQuery.value.trim())
+  }, 300)
 }
 
 const goCreate = function () {

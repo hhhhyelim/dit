@@ -1,4 +1,5 @@
 from django.core.paginator import Paginator
+from django.db.models import Q
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
@@ -29,6 +30,7 @@ def category_list(request):
 def post_list_create(request):
     if request.method == 'GET':
         category_slug = request.GET.get('category')
+        search_query = request.GET.get('search', '').strip()
         page = int(request.GET.get('page', 1))
         page_size = int(request.GET.get('page_size', 5))
 
@@ -36,6 +38,13 @@ def post_list_create(request):
 
         if category_slug and category_slug != 'all':
             posts = posts.filter(category__slug=category_slug)
+
+        if search_query:
+            posts = posts.filter(
+                Q(title__icontains=search_query) |
+                Q(content__icontains=search_query) |
+                Q(user__nickname__icontains=search_query)
+            )
 
         paginator = Paginator(posts, page_size)
         current_page = paginator.get_page(page)

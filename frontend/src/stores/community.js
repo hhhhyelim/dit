@@ -29,7 +29,7 @@ export const useCommunityStore = defineStore('community', () => {
       })
   }
 
-  const getPosts = function (category = 'all', page = 1, isMore = false) {
+  const getPosts = function (category = 'all', page = 1, isMore = false, search = '') {
     postsError.value = false
 
     return axios({
@@ -39,6 +39,7 @@ export const useCommunityStore = defineStore('community', () => {
         category,
         page,
         page_size: 5,
+        ...(search ? { search } : {}),
       },
     })
       .then((res) => {
@@ -59,10 +60,10 @@ export const useCommunityStore = defineStore('community', () => {
       })
   }
 
-  const getMorePosts = function (category = 'all') {
+  const getMorePosts = function (category = 'all', search = '') {
     if (!hasNext.value) return
 
-    return getPosts(category, currentPage.value + 1, true)
+    return getPosts(category, currentPage.value + 1, true, search)
   }
 
   const getPostDetail = function (postId) {

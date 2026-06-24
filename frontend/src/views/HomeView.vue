@@ -14,7 +14,7 @@
         <HomeStats />
       </div>
 
-      <div class="container position-relative my-5" style="z-index: 2;">
+      <div class="container position-relative mb-5" style="z-index: 2; margin-top: 7rem;">
         <HomeTrends />
       </div>
 

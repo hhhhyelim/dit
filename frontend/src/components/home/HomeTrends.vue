@@ -1,7 +1,7 @@
 <template>
   <div class="font-inter">
     <div class="home-trend-heading">
-      <h2 class="fw-black text-dark mb-3 text-center" style="font-size: 2.25rem;">
+      <h2 class="fw-bold text-dark mb-3 text-center" style="font-size: 2.25rem;">
         개발 트렌드 한눈에 보기
       </h2>
 
@@ -126,6 +126,26 @@ const trendTabs = [
     description: '개발자들이 가장 많이 쓰는 AI 도구예요.',
     loadingText: 'AI 도구 데이터를 불러오는 중입니다...',
     ticks: [0, 20, 40, 60, 80],
+  },
+  {
+    key: 'framework',
+    label: '웹 프레임워크',
+    icon: 'FW',
+    endpoint: 'http://localhost:8000/api/v1/trends/frameworks/',
+    chartTitle: '웹 프레임워크 사용 현황 TOP 10',
+    description: '개발자들이 가장 많이 사용하는 웹 프레임워크예요.',
+    loadingText: '웹 프레임워크 데이터를 불러오는 중입니다...',
+    ticks: [0, 10, 20, 30, 40, 50],
+  },
+  {
+    key: 'database',
+    label: '데이터베이스',
+    icon: 'DB',
+    endpoint: 'http://localhost:8000/api/v1/trends/databases/',
+    chartTitle: '데이터베이스 사용 현황 TOP 10',
+    description: '개발자들이 가장 많이 사용하는 데이터베이스예요.',
+    loadingText: '데이터베이스 데이터를 불러오는 중입니다...',
+    ticks: [0, 10, 20, 30, 40, 50, 60],
   },
 ]
 

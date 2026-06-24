@@ -9,8 +9,8 @@
       <span>은 이렇게 만들어졌어요</span>
     </h2>
     
-    <div class="row g-4 text-start justify-content-between px-2">
-      <div class="col-md-4 d-flex align-items-center gap-3" v-for="(stat, idx) in stats" :key="idx">
+    <div class="row g-4 justify-content-center px-2">
+      <div class="col-md-4 d-flex align-items-center justify-content-center gap-3" v-for="(stat, idx) in stats" :key="idx">
         <div class="flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 56px;">
           <img :src="stat.icon" :alt="stat.label" style="width: 52px; height: 52px; object-fit: contain;" />
         </div>

@@ -1,0 +1,112 @@
+[
+  {
+    "model": "home.frameworktrend",
+    "pk": 1,
+    "fields": {
+      "year": 2025,
+      "rank": 1,
+      "framework_name": "Node.js",
+      "usage_percent": 48.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 2,
+    "fields": {
+      "year": 2025,
+      "rank": 2,
+      "framework_name": "React",
+      "usage_percent": 44.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 3,
+    "fields": {
+      "year": 2025,
+      "rank": 3,
+      "framework_name": "jQuery",
+      "usage_percent": 23.4,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 4,
+    "fields": {
+      "year": 2025,
+      "rank": 4,
+      "framework_name": "Next.js",
+      "usage_percent": 20.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 5,
+    "fields": {
+      "year": 2025,
+      "rank": 5,
+      "framework_name": "Express",
+      "usage_percent": 19.9,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 6,
+    "fields": {
+      "year": 2025,
+      "rank": 6,
+      "framework_name": "ASP.NET Core",
+      "usage_percent": 19.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 7,
+    "fields": {
+      "year": 2025,
+      "rank": 7,
+      "framework_name": "Angular",
+      "usage_percent": 18.2,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 8,
+    "fields": {
+      "year": 2025,
+      "rank": 8,
+      "framework_name": "Vue.js",
+      "usage_percent": 17.6,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 9,
+    "fields": {
+      "year": 2025,
+      "rank": 9,
+      "framework_name": "FastAPI",
+      "usage_percent": 14.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.frameworktrend",
+    "pk": 10,
+    "fields": {
+      "year": 2025,
+      "rank": 10,
+      "framework_name": "Spring Boot",
+      "usage_percent": 14.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  }
+]

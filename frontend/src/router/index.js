@@ -69,7 +69,7 @@ const router = createRouter({
   routes,
 })
 
-router.beforeEach((to) => {
+router.beforeEach((to, from) => {
   if (to.name === 'login' || to.name === 'signup') {
     const authStore = useAuthStore()
 
@@ -86,6 +86,13 @@ router.beforeEach((to) => {
       alert('로그인 후 이용할 수 있어요.')
       return { name: 'login' }
     }
+  }
+
+  // 결과 페이지는 검사 완료/마이페이지 이동 등 앱 내부 라우팅을 통해서만 접근 가능
+  // (주소창 직접 입력, 새로고침, 외부 링크 등 직접 진입은 차단)
+  if (to.name === 'dbti-result' && from === START_LOCATION) {
+    alert('잘못된 접근이에요.')
+    return { name: 'dbti-main' }
   }
 })
 

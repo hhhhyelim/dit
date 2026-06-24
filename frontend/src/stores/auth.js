@@ -8,22 +8,53 @@ export const useAuthStore = defineStore('auth', () => {
   const MYPAGE_API_URL = 'http://127.0.0.1:8000/api/v1/mypage'
 
   const router = useRouter()
+  const STORAGE_KEYS = [
+    'token',
+    'user',
+    'mypage',
+    'mypage_latest_dbti',
+    'mypage_saved_projects_preview',
+  ]
+
+  const getStoredToken = function () {
+    return localStorage.getItem('token') || sessionStorage.getItem('token')
+  }
+
+  const getAuthStorage = function () {
+    if (localStorage.getItem('token')) {
+      return localStorage
+    }
+
+    if (sessionStorage.getItem('token')) {
+      return sessionStorage
+    }
+
+    return localStorage
+  }
+
+  const clearStoredAuth = function () {
+    STORAGE_KEYS.forEach((key) => {
+      localStorage.removeItem(key)
+      sessionStorage.removeItem(key)
+    })
+  }
 
   const readStoredJson = function (key) {
     try {
-      const value = localStorage.getItem(key)
+      const value = getAuthStorage().getItem(key)
       return value ? JSON.parse(value) : null
     } catch (error) {
       localStorage.removeItem(key)
+      sessionStorage.removeItem(key)
       return null
     }
   }
 
   const saveStoredJson = function (key, value) {
-    localStorage.setItem(key, JSON.stringify(value))
+    getAuthStorage().setItem(key, JSON.stringify(value))
   }
 
-  const token = ref(localStorage.getItem('token'))
+  const token = ref(getStoredToken())
   const user = ref(readStoredJson('user'))
   const mypage = ref(readStoredJson('mypage'))
 
@@ -35,11 +66,19 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = null
     user.value = null
     mypage.value = null
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    localStorage.removeItem('mypage')
-    localStorage.removeItem('mypage_latest_dbti')
-    localStorage.removeItem('mypage_saved_projects_preview')
+    clearStoredAuth()
+  }
+
+  const saveLoginState = function ({ authToken, authUser, keepLogin = true }) {
+    const storage = keepLogin ? localStorage : sessionStorage
+
+    clearStoredAuth()
+
+    token.value = authToken
+    user.value = authUser
+
+    storage.setItem('token', authToken)
+    storage.setItem('user', JSON.stringify(authUser))
   }
 
   const signup = function (signupData) {
@@ -49,11 +88,11 @@ export const useAuthStore = defineStore('auth', () => {
       data: signupData,
     })
       .then((res) => {
-        token.value = res.data.token
-        user.value = res.data.user
-
-        localStorage.setItem('token', res.data.token)
-        saveStoredJson('user', res.data.user)
+        saveLoginState({
+          authToken: res.data.token,
+          authUser: res.data.user,
+          keepLogin: true,
+        })
 
         router.push('/')
       })
@@ -79,17 +118,19 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   const login = function (loginData) {
+    const { keepLogin, ...credentials } = loginData
+
     return axios({
       method: 'post',
       url: `${ACCOUNT_API_URL}/login/`,
-      data: loginData,
+      data: credentials,
     })
       .then((res) => {
-        token.value = res.data.token
-        user.value = res.data.user
-
-        localStorage.setItem('token', res.data.token)
-        saveStoredJson('user', res.data.user)
+        saveLoginState({
+          authToken: res.data.token,
+          authUser: res.data.user,
+          keepLogin,
+        })
 
         router.push('/')
 

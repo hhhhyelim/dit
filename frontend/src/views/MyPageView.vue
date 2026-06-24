@@ -68,18 +68,31 @@ const SAVED_PROJECTS_STORAGE_KEY = 'mypage_saved_projects_preview'
 
 const authStore = useAuthStore()
 
+const getAuthStorage = function () {
+  if (localStorage.getItem('token')) {
+    return localStorage
+  }
+
+  if (sessionStorage.getItem('token')) {
+    return sessionStorage
+  }
+
+  return localStorage
+}
+
 const readStoredJson = function (key) {
   try {
-    const value = localStorage.getItem(key)
+    const value = getAuthStorage().getItem(key)
     return value ? JSON.parse(value) : null
   } catch (error) {
     localStorage.removeItem(key)
+    sessionStorage.removeItem(key)
     return null
   }
 }
 
 const saveStoredJson = function (key, value) {
-  localStorage.setItem(key, JSON.stringify(value))
+  getAuthStorage().setItem(key, JSON.stringify(value))
 }
 
 const isEditModalOpen = ref(false)
@@ -103,6 +116,7 @@ const getLatestDbti = function () {
     .catch(() => {
       latestDbti.value = null
       localStorage.removeItem(LATEST_DBTI_STORAGE_KEY)
+      sessionStorage.removeItem(LATEST_DBTI_STORAGE_KEY)
     })
 }
 
@@ -115,6 +129,7 @@ const fetchSavedProjects = async () => {
   } catch (error) {
     savedProjects.value = []
     localStorage.removeItem(SAVED_PROJECTS_STORAGE_KEY)
+    sessionStorage.removeItem(SAVED_PROJECTS_STORAGE_KEY)
   }
 }
 

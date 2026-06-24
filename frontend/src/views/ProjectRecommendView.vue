@@ -128,6 +128,7 @@ const isDetailModalOpen = ref(false)
 const savedRecommendationIds = ref([])
 const savingRecommendationIds = ref([])
 const savedDbtiResultId = ref(null)
+const savedProfileSnapshot = ref('')
 
 const restoreRecommendationState = () => {
   const savedState = sessionStorage.getItem(RECOMMENDATION_STATE_KEY)
@@ -144,6 +145,7 @@ const restoreRecommendationState = () => {
     recommendationReason.value = parsed.recommendationReason || ''
     savedRecommendationIds.value = parsed.savedRecommendationIds || []
     savedDbtiResultId.value = parsed.dbtiResultId ?? null
+    savedProfileSnapshot.value = parsed.profileSnapshot || ''
   } catch (error) {
     sessionStorage.removeItem(RECOMMENDATION_STATE_KEY)
   }
@@ -161,6 +163,7 @@ const saveRecommendationState = () => {
       recommendationReason: recommendationReason.value,
       savedRecommendationIds: savedRecommendationIds.value,
       dbtiResultId: latestDbti.value?.id ?? null,
+      profileSnapshot: savedProfileSnapshot.value,
     })
   )
 }
@@ -216,9 +219,17 @@ const getLatestDbti = async () => {
   }
 }
 
+const buildProfileSnapshot = () => JSON.stringify({
+  desired_job: profile.value.desired_job || '',
+  major: profile.value.major || '',
+  skills: profile.value.skills || '',
+})
+
 const showWelcomeMessage = () => {
   const dbti = dbtiCode.value || '미입력'
   const nickname = authStore.mypage?.nickname || '사용자'
+
+  savedProfileSnapshot.value = buildProfileSnapshot()
 
   addBotMessage(
     `${nickname}님에게 맞는 프로젝트를 찾아볼게요 😊\n\n` +
@@ -302,8 +313,10 @@ watch(
 
     const currentDbtiId = latestDbti.value?.id ?? null
     const dbtiChanged = currentDbtiId !== savedDbtiResultId.value
+    const profileChanged = savedProfileSnapshot.value !== '' &&
+      buildProfileSnapshot() !== savedProfileSnapshot.value
 
-    if (dbtiChanged && messages.value.length > 0) {
+    if ((dbtiChanged || profileChanged) && messages.value.length > 0) {
       clearRecommendationState()
     }
 

@@ -1,8 +1,8 @@
 <template>
   <div class="font-inter">
     <div class="home-trend-heading">
-      <h2 class="fw-bold text-dark mb-3 text-center" style="font-size: 2.25rem;">
-        개발 트렌드 한눈에 보기
+      <h2 class="fw-bold text-dark text-center" style="font-size: 2.25rem; margin-bottom: 2rem;">
+        요즘 기술 트렌드
       </h2>
 
       <div class="home-trend-tabs" role="tablist" aria-label="홈 트렌드 차트 선택">

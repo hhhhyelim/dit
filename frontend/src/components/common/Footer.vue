@@ -11,15 +11,45 @@
         </div>
 
         <div class="d-flex gap-4" style="font-size: 0.85rem;">
-          <a href="#" class="text-secondary text-decoration-none hover-indigo">고객센터</a>
-          <a href="#" class="text-secondary text-decoration-none hover-indigo">이용약관</a>
-          <a href="#" class="text-secondary text-decoration-none hover-indigo fw-semibold">개인정보처리방침</a>
+          <button
+            type="button"
+            class="text-secondary text-decoration-none hover-indigo footer-link-btn"
+            @click="activePolicy = 'terms'"
+          >
+            이용약관
+          </button>
+          <button
+            type="button"
+            class="text-secondary text-decoration-none hover-indigo footer-link-btn"
+            @click="activePolicy = 'community'"
+          >
+            커뮤니티 지침
+          </button>
+          <button
+            type="button"
+            class="text-secondary text-decoration-none hover-indigo fw-semibold footer-link-btn"
+            @click="activePolicy = 'privacy'"
+          >
+            개인정보처리방침
+          </button>
         </div>
 
       </div>
     </div>
+
+    <PolicyModal
+      :type="activePolicy"
+      @close="activePolicy = ''"
+    />
   </footer>
 </template>
+
+<script setup>
+import { ref } from 'vue'
+import PolicyModal from '@/components/common/PolicyModal.vue'
+
+const activePolicy = ref('')
+</script>
 
 <style scoped>
 .text-indigo {
@@ -34,5 +64,13 @@
 
 .fw-black {
   font-weight: 900 !important;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
 }
 </style>

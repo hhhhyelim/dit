@@ -109,6 +109,7 @@ const onLogin = async function () {
   const result = await authStore.login({
     email: email.value,
     password: password.value,
+    keepLogin: keepLogin.value,
   })
 
   if (!result.success) {

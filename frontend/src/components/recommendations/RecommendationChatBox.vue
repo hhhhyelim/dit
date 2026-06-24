@@ -188,7 +188,7 @@ const emitSendMessage = () => {
   border-radius: 999px;
   background: #ffffff;
   color: #999999;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -227,7 +227,7 @@ const emitSendMessage = () => {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #999999;
 }

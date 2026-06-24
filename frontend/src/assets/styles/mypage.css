@@ -49,7 +49,7 @@
 .sidebar-title p {
   margin: 0;
   color: #777777;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -122,7 +122,7 @@
   object-fit: cover;
 }
 .profile-character span {
-  font-size: 2rem;
+  font-size: 32px;
   font-weight: bold;
   color: #5c4eff;
 }
@@ -139,7 +139,7 @@
   gap: 0.5rem;
 }
 .name-row h2 {
-  font-size: 1.5rem;
+  font-size: 22px;
   font-weight: 800;
   color: #2d3748;
   margin: 0;
@@ -157,12 +157,12 @@
   display: block;
 }
 .profile-email {
-  font-size: 0.85rem;
+  font-size: 13px;
   color: #718096;
   margin: 0;
 }
 .profile-bio {
-  font-size: 0.85rem;
+  font-size: 13px;
   color: #4a5568;
   margin: 0;
 }
@@ -176,7 +176,7 @@
 }
 .dbti-type-label {
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 13px;
   color: #2d3748;
   white-space: nowrap;
 }
@@ -186,7 +186,7 @@
   justify-content: center;
   padding: 4px 14px;
   border-radius: 50px;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
   background-color: #f4f5f7;
@@ -212,12 +212,12 @@
 }
 .profile-stat > span {
   display: block;
-  font-size: 0.8rem;
+  font-size: 12px;
   color: #888888;
   margin-bottom: 0.5rem;
 }
 .profile-stat strong {
-  font-size: 1.15rem;
+  font-size: 18px;
   font-weight: 800;
   color: #2d3748;
 }
@@ -239,11 +239,11 @@
 /* 강조 텍스트 */
 .highlight-count {
   color: #5c4eff !important;
-  font-size: 1.35rem !important;
+  font-size: 22px !important;
   white-space: nowrap;
 }
 .unit {
-  font-size: 0.85rem;
+  font-size: 13px;
   color: #2d3748;
   font-weight: 700;
   margin-left: 2px;
@@ -464,7 +464,7 @@
   display: inline-flex;
   margin-bottom: 8px;
   color: #6b55d8;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -796,7 +796,7 @@
   display: inline-flex;
   margin-bottom: 8px;
   color: #26786d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
 }
 
@@ -950,7 +950,7 @@
   border-radius: 999px;
   background: #f1efff;
   color: #222222;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -1072,7 +1072,7 @@
   right: 8px;
   bottom: -16px;
   color: #999999;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .form-grid {
@@ -1083,7 +1083,7 @@
 
 .sub-label {
   color: #999999;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1144,7 +1144,7 @@
 .profile-image-guide {
   margin: 12px 0 0;
   color: #999999;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .profile-image-menu {
@@ -1167,7 +1167,7 @@
   border-radius: 10px;
   background: transparent;
   color: #222222;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-align: left;
   padding: 0 10px;
@@ -1358,7 +1358,7 @@
 .preview-skills p {
   margin: 0;
   color: #999999;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .preview-bio {
@@ -1445,7 +1445,7 @@
 .history-stat p {
   margin: 8px 0 0;
   color: #999999;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .history-list {
@@ -1741,7 +1741,7 @@
 .meta-label {
   flex-shrink: 0;
   color: #888888;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -1778,7 +1778,7 @@
   height: 34px;
   padding: 0 14px;
   border-radius: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   cursor: pointer;
 }

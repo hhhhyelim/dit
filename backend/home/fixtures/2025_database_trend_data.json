@@ -1,0 +1,112 @@
+[
+  {
+    "model": "home.databasetrend",
+    "pk": 1,
+    "fields": {
+      "year": 2025,
+      "rank": 1,
+      "database_name": "PostgreSQL",
+      "usage_percent": 55.6,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 2,
+    "fields": {
+      "year": 2025,
+      "rank": 2,
+      "database_name": "MySQL",
+      "usage_percent": 40.5,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 3,
+    "fields": {
+      "year": 2025,
+      "rank": 3,
+      "database_name": "SQLite",
+      "usage_percent": 37.5,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 4,
+    "fields": {
+      "year": 2025,
+      "rank": 4,
+      "database_name": "Microsoft SQL Server",
+      "usage_percent": 30.1,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 5,
+    "fields": {
+      "year": 2025,
+      "rank": 5,
+      "database_name": "Redis",
+      "usage_percent": 28.0,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 6,
+    "fields": {
+      "year": 2025,
+      "rank": 6,
+      "database_name": "MongoDB",
+      "usage_percent": 24.0,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 7,
+    "fields": {
+      "year": 2025,
+      "rank": 7,
+      "database_name": "MariaDB",
+      "usage_percent": 22.5,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 8,
+    "fields": {
+      "year": 2025,
+      "rank": 8,
+      "database_name": "Elasticsearch",
+      "usage_percent": 16.7,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 9,
+    "fields": {
+      "year": 2025,
+      "rank": 9,
+      "database_name": "Oracle",
+      "usage_percent": 10.6,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  },
+  {
+    "model": "home.databasetrend",
+    "pk": 10,
+    "fields": {
+      "year": 2025,
+      "rank": 10,
+      "database_name": "Dynamodb",
+      "usage_percent": 9.8,
+      "source": "Stack Overflow Developer Survey 2025"
+    }
+  }
+]

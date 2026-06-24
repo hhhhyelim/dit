@@ -9,9 +9,23 @@ export const useAuthStore = defineStore('auth', () => {
 
   const router = useRouter()
 
+  const readStoredJson = function (key) {
+    try {
+      const value = localStorage.getItem(key)
+      return value ? JSON.parse(value) : null
+    } catch (error) {
+      localStorage.removeItem(key)
+      return null
+    }
+  }
+
+  const saveStoredJson = function (key, value) {
+    localStorage.setItem(key, JSON.stringify(value))
+  }
+
   const token = ref(localStorage.getItem('token'))
-  const user = ref(null)
-  const mypage = ref(null)
+  const user = ref(readStoredJson('user'))
+  const mypage = ref(readStoredJson('mypage'))
 
   const isLogin = computed(() => {
     return token.value !== null
@@ -22,6 +36,10 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = null
     mypage.value = null
     localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    localStorage.removeItem('mypage')
+    localStorage.removeItem('mypage_latest_dbti')
+    localStorage.removeItem('mypage_saved_projects_preview')
   }
 
   const signup = function (signupData) {
@@ -35,6 +53,7 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = res.data.user
 
         localStorage.setItem('token', res.data.token)
+        saveStoredJson('user', res.data.user)
 
         router.push('/')
       })
@@ -70,6 +89,7 @@ export const useAuthStore = defineStore('auth', () => {
         user.value = res.data.user
 
         localStorage.setItem('token', res.data.token)
+        saveStoredJson('user', res.data.user)
 
         router.push('/')
 
@@ -112,9 +132,10 @@ export const useAuthStore = defineStore('auth', () => {
       headers: {
         Authorization: `Token ${token.value}`,
       },
-    })
+      })
       .then((res) => {
         user.value = res.data
+        saveStoredJson('user', res.data)
       })
       .catch(() => {
         clearAuth()
@@ -133,9 +154,10 @@ export const useAuthStore = defineStore('auth', () => {
       headers: {
         Authorization: `Token ${token.value}`,
       },
-    })
+      })
       .then((res) => {
         mypage.value = res.data
+        saveStoredJson('mypage', res.data)
       })
       .catch(() => {
         clearAuth()
@@ -159,12 +181,14 @@ export const useAuthStore = defineStore('auth', () => {
     })
       .then((res) => {
         mypage.value = res.data.user
+        saveStoredJson('mypage', res.data.user)
 
         user.value = {
           id: res.data.user.id,
           email: res.data.user.email,
           nickname: res.data.user.nickname,
         }
+        saveStoredJson('user', user.value)
 
         return true
       })

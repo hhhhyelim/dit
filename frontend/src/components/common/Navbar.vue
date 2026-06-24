@@ -87,16 +87,22 @@
                     :key="selectedProfileImage"
                     :src="selectedProfileImage"
                     alt="프로필 이미지"
-                    :class="{ loaded: isProfileImageLoaded }"
-                    @load="isProfileImageLoaded = true"
                   >
 
                   <span v-else>
-                    {{ authStore.user?.nickname?.charAt(0) || 'D' }}
+                    {{ avatarInitial }}
                   </span>
                 </div>
-                <span class="d-none d-md-inline text-dark font-medium">
-                  {{ authStore.user?.nickname }}님
+                <span
+                  v-if="displayNickname"
+                  class="d-none d-md-inline text-dark font-medium"
+                >
+                  {{ displayNickname }}님
+                </span>
+                <span
+                  v-else
+                  class="navbar-name-skeleton d-none d-md-inline"
+                >
                 </span>
               </button>
 
@@ -158,7 +164,13 @@ const profileImages = {
   profile4: profile4Img,
 }
 
-const isProfileImageLoaded = ref(false)
+const displayNickname = computed(() => {
+  return authStore.mypage?.nickname || authStore.user?.nickname || ''
+})
+
+const avatarInitial = computed(() => {
+  return displayNickname.value?.charAt(0) || ''
+})
 
 const selectedProfileImage = computed(() => {
   const imageKey =
@@ -169,14 +181,6 @@ const selectedProfileImage = computed(() => {
 
   return profileImages[imageKey] || ''
 })
-
-watch(
-  selectedProfileImage,
-  () => {
-    isProfileImageLoaded.value = false
-  },
-  { immediate: true }
-)
 
 watch(
   () => authStore.isLogin,
@@ -275,16 +279,18 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0;
-}
-
-.navbar-profile-avatar img.loaded {
-  opacity: 1;
 }
 
 .navbar-profile-avatar span {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.navbar-name-skeleton {
+  width: 44px;
+  height: 14px;
+  border-radius: 999px;
+  background: #eef0f6;
 }
 </style>

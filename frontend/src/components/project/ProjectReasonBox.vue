@@ -33,6 +33,6 @@ const props = defineProps({
 })
 
 const reasonTitle = computed(() =>
-  props.projects.length > 0 ? '이런 이유로 추천했어요' : '추천 이유가 없습니다'
+  props.projects.length > 0 ? '이런 이유로 추천했어요' : '프로젝트를 추천 받아보세요!'
 )
 </script>

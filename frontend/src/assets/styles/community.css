@@ -821,6 +821,12 @@
   Responsive
 ========================= */
 
+@media (max-width: 980px) {
+  .community-hero {
+    text-align: center;
+  }
+}
+
 @media (max-width: 768px) {
   .community-layout {
     grid-template-columns: 1fr;

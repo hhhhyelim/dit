@@ -79,7 +79,7 @@ router.beforeEach((to, from) => {
     }
   }
 
-  if (to.name === 'dbti-exam' || to.name === 'dbti-result') {
+  if (to.name === 'dbti-exam' || to.name === 'dbti-result' || to.name === 'projects') {
     const authStore = useAuthStore()
 
     if (!authStore.isLogin) {

@@ -6,85 +6,89 @@
         description="개발자들과 자유롭게 소통하고, 지식과 경험을 나눠보세요."
       />
 
-      <CommunityCategoryTabs
-        :categories="communityStore.categories"
-        :selected-category="selectedCategory"
-        @change-category="changeCategory"
-      />
-
-      <section class="community-board">
-        <div class="community-search">
-          <img :src="searchIcon" alt="" class="search-icon" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="제목, 내용, 작성자로 검색해보세요"
-            @input="handleSearchInput"
-          />
-        </div>
-
-        <div class="board-header">
-          <div class="board-header-info">
-            <h2>최신글</h2>
-            <span class="board-count">
-              <template v-if="searchQuery">검색 결과 {{ communityStore.postCount }}개</template>
-              <template v-else>전체 {{ communityStore.postCount }}개</template>
-            </span>
+      <div class="community-layout">
+        <aside class="community-sidebar">
+          <div class="community-search">
+            <img :src="searchIcon" alt="" class="search-icon" />
+            <input
+              v-model="searchQuery"
+              type="text"
+              placeholder="제목, 내용, 작성자를 검색해보세요."
+              @input="handleSearchInput"
+            />
           </div>
 
-          <button
-            type="button"
-            class="write-btn"
-            @click="goCreate"
-          >
-            <img :src="writeIcon" alt="" class="write-btn-icon" />
-            글쓰기
-          </button>
-        </div>
+          <CommunityCategoryTabs
+            :categories="communityStore.categories"
+            :selected-category="selectedCategory"
+            @change-category="changeCategory"
+          />
+        </aside>
 
-        <div
-          v-if="communityStore.postsError"
-          class="empty-post"
-        >
-          게시글을 불러오지 못했어요.
+        <section class="community-board">
+          <div class="board-header">
+            <div class="board-header-info">
+              <h2>최신글</h2>
+              <span class="board-count">
+                <template v-if="searchQuery">검색 결과 {{ communityStore.postCount }}개</template>
+                <template v-else>전체 {{ communityStore.postCount }}개</template>
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="write-btn"
+              @click="goCreate"
+            >
+              <img :src="writeIcon" alt="" class="write-btn-icon" />
+              글쓰기
+            </button>
+          </div>
+
+          <div
+            v-if="communityStore.postsError"
+            class="empty-post"
+          >
+            게시글을 불러오지 못했어요.
+            <button
+              type="button"
+              class="more-post-btn"
+              @click="retryGetPosts"
+            >
+              재시도
+            </button>
+          </div>
+
+          <div
+            v-else-if="searchQuery && communityStore.posts.length === 0"
+            class="empty-post"
+          >
+            <img :src="noSearchIcon" alt="" class="empty-post-icon" />
+            '{{ searchQuery }}'에 대한 검색 결과가 없어요.
+          </div>
+
+          <CommunityPostList
+            v-else
+            :posts="communityStore.posts"
+          />
+
           <button
+            v-if="!communityStore.postsError && communityStore.hasNext"
             type="button"
             class="more-post-btn"
-            @click="retryGetPosts"
+            @click="loadMorePosts"
           >
-            재시도
+            더보기
           </button>
-        </div>
 
-        <div
-          v-else-if="searchQuery && communityStore.posts.length === 0"
-          class="empty-post"
-        >
-          <img :src="noSearchIcon" alt="" class="empty-post-icon" />
-          '{{ searchQuery }}'에 대한 검색 결과가 없어요.
-        </div>
-
-        <CommunityPostList
-          v-else
-          :posts="communityStore.posts"
-        />
-
-        <button
-          v-if="!communityStore.postsError && communityStore.hasNext"
-          type="button"
-          class="more-post-btn"
-          @click="loadMorePosts"
-        >
-          더보기
-        </button>
-
-        <p
-          v-else-if="!communityStore.postsError && communityStore.posts.length > 0"
-          class="post-end-message"
-        >
-          모든 게시글을 불러왔어요.
-        </p>
-      </section>
+          <p
+            v-else-if="!communityStore.postsError && communityStore.posts.length > 0"
+            class="post-end-message"
+          >
+            모든 게시글을 불러왔어요.
+          </p>
+        </section>
+      </div>
     </section>
   </main>
 </template>

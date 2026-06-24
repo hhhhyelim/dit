@@ -1,7 +1,9 @@
 <template>
   <section class="community-hero">
-    <h1>{{ title }}</h1>
-    <p>{{ description }}</p>
+    <div class="community-hero-text">
+      <h1>{{ title }}</h1>
+      <p>{{ description }}</p>
+    </div>
   </section>
 </template>
 

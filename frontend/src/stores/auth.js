@@ -238,6 +238,77 @@ export const useAuthStore = defineStore('auth', () => {
       })
   }
 
+  const changePassword = function (passwordData) {
+    if (!token.value) {
+      router.push('/login')
+      return Promise.resolve({
+        success: false,
+        message: '로그인 후 이용할 수 있어요.',
+      })
+    }
+
+    return axios({
+      method: 'post',
+      url: `${ACCOUNT_API_URL}/password/`,
+      data: passwordData,
+      headers: {
+        Authorization: `Token ${token.value}`,
+      },
+    })
+      .then((res) => {
+        return {
+          success: true,
+          message: res.data.message || '비밀번호가 변경되었습니다.',
+        }
+      })
+      .catch((err) => {
+        const data = err.response?.data
+
+        return {
+          success: false,
+          errors: data,
+          message: data?.detail || data?.message || '비밀번호 변경에 실패했습니다.',
+        }
+      })
+  }
+
+  const deleteAccount = function (deleteData) {
+    if (!token.value) {
+      router.push('/login')
+      return Promise.resolve({
+        success: false,
+        message: '로그인 후 이용할 수 있어요.',
+      })
+    }
+
+    return axios({
+      method: 'delete',
+      url: `${ACCOUNT_API_URL}/account/`,
+      data: deleteData,
+      headers: {
+        Authorization: `Token ${token.value}`,
+      },
+    })
+      .then((res) => {
+        clearAuth()
+        router.push('/login')
+
+        return {
+          success: true,
+          message: res.data.message || '계정이 삭제되었습니다.',
+        }
+      })
+      .catch((err) => {
+        const data = err.response?.data
+
+        return {
+          success: false,
+          errors: data,
+          message: data?.detail || data?.message || '계정 삭제에 실패했습니다.',
+        }
+      })
+  }
+
   return {
     token,
     user,
@@ -251,5 +322,7 @@ export const useAuthStore = defineStore('auth', () => {
     getUserInfo,
     getMyPage,
     updateMyPage,
+    changePassword,
+    deleteAccount,
   }
 })

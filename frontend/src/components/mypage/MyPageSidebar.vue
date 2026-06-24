@@ -1,9 +1,12 @@
 <template>
   <aside class="mypage-sidebar">
-    <div class="sidebar-title">
+    <RouterLink
+      :to="{ name: 'mypage' }"
+      class="sidebar-title"
+    >
       <h1>마이페이지</h1>
       <p>나의 정보와 활동을 한눈에 확인하세요</p>
-    </div>
+    </RouterLink>
 
     <nav class="sidebar-menu">
       <RouterLink
@@ -24,12 +27,12 @@
       >
         검사 기록
       </RouterLink>
-      <a
-        href="#"
-        @click.prevent="onClickSettings"
+      <RouterLink
+        :to="{ name: 'mypage-settings' }"
+        :class="{ active: route.name === 'mypage-settings' }"
       >
         계정 설정
-      </a>
+      </RouterLink>
     </nav>
   </aside>
 </template>
@@ -38,8 +41,4 @@
 import { RouterLink, useRoute } from 'vue-router'
 
 const route = useRoute()
-
-const onClickSettings = function () {
-  alert('계정 설정 기능은 개발 중입니다. 곧 만나요!')
-}
 </script>

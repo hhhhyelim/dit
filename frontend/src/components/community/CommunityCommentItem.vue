@@ -39,6 +39,8 @@ import { useAuthStore } from '@/stores/auth'
 
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
+import profile3Img from '@/assets/images/profile/profile3.png'
+import profile4Img from '@/assets/images/profile/profile4.png'
 
 const props = defineProps({
   comment: {
@@ -54,6 +56,8 @@ const authStore = useAuthStore()
 const profileImages = {
   profile1: profile1Img,
   profile2: profile2Img,
+  profile3: profile3Img,
+  profile4: profile4Img,
 }
 
 const isAuthor = computed(() => {

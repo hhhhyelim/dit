@@ -125,7 +125,7 @@ Dit은 개발자가 포트폴리오 프로젝트를 준비할 때 겪는 "무엇
 
 ## 📋 기능정의서
 
-[Notion 기능정의서 보러가기](https://absorbing-tachometer-334.notion.site/3816fe477674807c8171f8f746b69cd2?source=copy_link)
+[Notion 기능정의서 보러가기](https://nickel-farm-367.notion.site/38ab653e838580dda45ae7eefbfbb65a?source=copy_link)
 
 ---
 

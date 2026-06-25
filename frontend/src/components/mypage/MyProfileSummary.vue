@@ -68,6 +68,8 @@ import { computed } from 'vue'
 
 import profile1Img from '@/assets/images/profile/profile1.png'
 import profile2Img from '@/assets/images/profile/profile2.png'
+import profile3Img from '@/assets/images/profile/profile3.png'
+import profile4Img from '@/assets/images/profile/profile4.png'
 import editIconImg from '@/assets/images/profile/MyProfileEdit.png'
 
 defineEmits(['open-edit'])
@@ -97,6 +99,8 @@ const formattedTestDate = computed(() => {
 const profileImages = {
   profile1: profile1Img,
   profile2: profile2Img,
+  profile3: profile3Img,
+  profile4: profile4Img,
 }
 
 const selectedProfileImage = computed(() => {
